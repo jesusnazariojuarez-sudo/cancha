@@ -43,7 +43,7 @@ export function Canchas() {
                   <span style={{ fontSize:12, color:'#4A6741', fontWeight:600 }}>{c.canchas} cancha{c.canchas>1?'s':''}</span>
                 </div>
                 <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:12 }}>
-                  <span style={{ fontSize:14, fontWeight:800, color:'#0A1628' }}>Desde ${c.precio_base}<span style={{ fontSize:11, color:'#8AAA82', fontWeight:400' }}>/hr</span></span>
+                  <span style={{ fontSize:14, fontWeight:800, color:'#0A1628' }}>Desde ${c.precio_base}<span style={{ fontSize:11, color:'#8AAA82', fontWeight:400 }}>/hr</span></span>
                   <span style={{ fontSize:11, padding:'3px 9px', borderRadius:99, background:'rgba(0,135,61,.1)', color:'#00873D', fontWeight:600 }}>Dynamic pricing ✓</span>
                 </div>
                 <div style={{ display:'flex', gap:5, flexWrap:'wrap' }}>
