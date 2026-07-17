@@ -229,7 +229,7 @@ export function RegistrarResultado() {
                   <span style={{ fontSize:12, color:'#8AAA82', minWidth:44 }}>Set {i+1}</span>
                   <input value={s.a} onChange={e=>updateSet(i,'a',e.target.value)} placeholder="0" type="number" min="0" max="7"
                     style={{ width:60, padding:'10px', borderRadius:9, border:'1.5px solid #D0DCC8', fontSize:18, fontWeight:800, textAlign:'center', outline:'none', color:'#00873D' }} />
-                  <span style={{ fontSize:16, color:'#D0DCC8', fontWeight:700' }}>—</span>
+                  <span style={{ fontSize:16, color:'#D0DCC8', fontWeight:700 }}>—</span>
                   <input value={s.b} onChange={e=>updateSet(i,'b',e.target.value)} placeholder="0" type="number" min="0" max="7"
                     style={{ width:60, padding:'10px', borderRadius:9, border:'1.5px solid #D0DCC8', fontSize:18, fontWeight:800, textAlign:'center', outline:'none', color:'#E74C3C' }} />
                   <span style={{ fontSize:12, color:'#8AAA82' }}>{rival||'Rival'}</span>
@@ -334,3 +334,4 @@ export function Perfil() {
     </div>
   )
 }
+export default Torneos
