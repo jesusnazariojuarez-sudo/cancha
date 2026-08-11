@@ -1,1 +1,1 @@
-export { OpenMatch as default } from './Torneos.jsx'
+export { OpenMatch as default } from './Pages.jsx'

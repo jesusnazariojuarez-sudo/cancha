@@ -1,89 +1,135 @@
-import React, { useState, useEffect } from 'react'
-import { useNavigate, useLocation } from 'react-router-dom'
+import React, { useEffect, useState } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../App.jsx'
+import { signOut } from '../lib/supabase.js'
 
-const NAV_LINKS = [
-  { to: '/dashboard', label: 'Inicio' },
-  { to: '/match', label: 'Partner Match' },
-  { to: '/canchas', label: 'Canchas' },
-  { to: '/ranking', label: 'Ranking' },
-  { to: '/torneos', label: 'Torneos' },
-  { to: '/open-match', label: 'Open Match' },
+const NAV = [
+  ['/dashboard', 'Inicio'], ['/match', 'Partner Match'],
+  ['/canchas', 'Canchas'], ['/ranking', 'Ranking'],
+  ['/torneos', 'Torneos'], ['/open-match', 'Open Match'],
 ]
+
+const linkStyle = {
+  minHeight: 36, display: 'inline-flex', alignItems: 'center',
+  padding: '5px 10px', borderRadius: 6, fontSize: 12,
+}
 
 export default function Navbar({ transparent = false }) {
   const { user, setUser } = useAuth()
-  const navigate = useNavigate()
-  const location = useLocation()
-  const [scrolled, setScrolled] = useState(false)
+  const nav = useNavigate()
+  const loc = useLocation()
   const [open, setOpen] = useState(false)
+  const [signOutError, setSignOutError] = useState('')
 
   useEffect(() => {
-    const fn = () => setScrolled(window.scrollY > 40)
-    window.addEventListener('scroll', fn)
-    return () => window.removeEventListener('scroll', fn)
-  }, [])
+    setOpen(false)
+  }, [loc.pathname])
 
-  const solid = !transparent || scrolled
-  const bg = solid ? 'rgba(10,22,40,.97)' : 'transparent'
+  const handleSignOut = async () => {
+    setSignOutError('')
+    const { error } = await signOut()
+    if (error) {
+      setSignOutError('No pudimos cerrar la sesión. Revisa tu conexión e intenta de nuevo.')
+      return
+    }
+    setUser(null)
+    nav('/')
+  }
+
+  const isAdmin = user?.role === 'superadmin' || user?.role === 'club_admin'
+  const home = user ? '/dashboard' : '/'
+
+  const NavLink = ({ to, children, mobile = false }) => (
+    <Link
+      to={to}
+      aria-current={loc.pathname === to ? 'page' : undefined}
+      onClick={() => mobile && setOpen(false)}
+      style={mobile ? {
+        display: 'flex', width: '100%', minHeight: 46, alignItems: 'center',
+        color: loc.pathname === to ? '#7DCB5A' : 'rgba(255,255,255,.88)',
+        fontSize: 14, padding: '10px 0', textAlign: 'left',
+        borderBottom: '1px solid rgba(255,255,255,.08)',
+      } : {
+        ...linkStyle,
+        color: loc.pathname === to ? '#7DCB5A' : 'rgba(255,255,255,.82)',
+        fontWeight: loc.pathname === to ? 700 : 500,
+      }}
+    >
+      {children}
+    </Link>
+  )
 
   return (
-    <nav style={{ position:'fixed', top:0, left:0, right:0, zIndex:100, background:bg, backdropFilter: solid ? 'blur(12px)' : 'none', borderBottom: solid ? '1px solid rgba(255,255,255,.07)' : 'none', transition:'all .3s', padding:'0 20px' }}>
-      <div style={{ maxWidth:1100, margin:'0 auto', height:60, display:'flex', alignItems:'center', justifyContent:'space-between' }}>
-        {/* Logo */}
-        <button onClick={() => navigate(user ? '/dashboard' : '/')} style={{ background:'none', display:'flex', alignItems:'center', gap:8 }}>
-          <div style={{ width:32, height:32, borderRadius:9, background:'linear-gradient(135deg,#00873D,#00A84D)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:17, fontWeight:800, color:'#fff' }}>C</div>
-          <span style={{ fontSize:18, fontWeight:800, color:'#fff', letterSpacing:'.3px' }}>
-            Cancha<span style={{ color:'#5DB827' }}>.</span>
-          </span>
-        </button>
+    <nav aria-label="Navegación principal" style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100, background: transparent ? 'rgba(7,18,32,.9)' : 'rgba(10,22,40,.98)', backdropFilter: 'blur(12px)', borderBottom: '1px solid rgba(255,255,255,.1)', padding: '0 20px' }}>
+      <div style={{ maxWidth: 1100, margin: '0 auto', minHeight: 58, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <Link to={home} aria-label="Cancha, ir al inicio" style={{ display: 'flex', alignItems: 'center', gap: 8, minHeight: 44 }}>
+          <span aria-hidden="true" style={{ width: 30, height: 30, borderRadius: 9, background: '#00873D', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 15, fontWeight: 800, color: '#fff' }}>C</span>
+          <span style={{ fontSize: 17, fontWeight: 800, color: '#fff' }}>Cancha<span style={{ color: '#7DCB5A' }}>.</span></span>
+        </Link>
 
-        {/* Desktop */}
-        <div style={{ display:'flex', alignItems:'center', gap:2 }} className="desk-nav">
+        <div style={{ display: 'flex', alignItems: 'center', gap: 2 }} className="desk-nav">
+          {user && NAV.map(([to, label]) => <NavLink key={to} to={to}>{label}</NavLink>)}
+          {!user && <NavLink to="/soporte">Soporte</NavLink>}
+          {isAdmin && (
+            <NavLink to={user.role === 'superadmin' ? '/admin' : '/admin/club'}>
+              {user.role === 'superadmin' ? '⚙ Admin' : '🏟 Mi club'}
+            </NavLink>
+          )}
           {user ? (
             <>
-              {NAV_LINKS.map(l => (
-                <button key={l.to} onClick={() => navigate(l.to)} style={{ background:'none', color: location.pathname===l.to ? '#5DB827' : 'rgba(255,255,255,.75)', fontSize:13, fontWeight: location.pathname===l.to ? 700 : 400, padding:'6px 11px', borderRadius:6, transition:'all .15s' }}>
-                  {l.label}
-                </button>
-              ))}
-              <button onClick={() => navigate('/perfil')} style={{ marginLeft:6, width:32, height:32, borderRadius:'50%', background:'linear-gradient(135deg,#00873D,#5DB827)', color:'#fff', fontSize:13, fontWeight:800, border:'2px solid rgba(255,255,255,.2)' }}>
-                {user.nombre?.charAt(0) || 'U'}
-              </button>
-              <button onClick={() => { setUser(null); navigate('/') }} style={{ marginLeft:4, padding:'7px 14px', borderRadius:7, background:'rgba(255,255,255,.08)', color:'rgba(255,255,255,.7)', fontSize:12, border:'1px solid rgba(255,255,255,.12)' }}>
+              <Link to="/perfil" aria-label="Abrir mi perfil" aria-current={loc.pathname === '/perfil' ? 'page' : undefined} style={{ marginLeft: 8, width: 38, height: 38, borderRadius: '50%', background: '#00873D', color: '#fff', fontSize: 12, fontWeight: 800, border: '2px solid rgba(255,255,255,.35)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                {user.nombre?.charAt(0)?.toUpperCase() || user.email?.charAt(0)?.toUpperCase() || 'U'}
+              </Link>
+              <button onClick={handleSignOut} style={{ minHeight: 38, marginLeft: 4, padding: '6px 12px', borderRadius: 7, background: 'rgba(255,255,255,.1)', color: '#fff', fontSize: 12, border: '1px solid rgba(255,255,255,.18)' }}>
                 Salir
               </button>
             </>
           ) : (
             <>
-              <button onClick={() => navigate('/login')} style={{ padding:'7px 16px', borderRadius:7, background:'rgba(255,255,255,.08)', color:'#fff', fontSize:13, border:'1px solid rgba(255,255,255,.15)' }}>Entrar</button>
-              <button onClick={() => navigate('/registro')} style={{ marginLeft:6, padding:'8px 18px', borderRadius:8, background:'linear-gradient(135deg,#00873D,#5DB827)', color:'#fff', fontSize:13, fontWeight:700, boxShadow:'0 2px 10px rgba(0,135,61,.4)' }}>Únete gratis</button>
+              <NavLink to="/login">Entrar</NavLink>
+              <Link to="/registro" style={{ minHeight: 38, marginLeft: 5, padding: '7px 16px', borderRadius: 8, background: '#00873D', color: '#fff', fontSize: 12, fontWeight: 800, display: 'inline-flex', alignItems: 'center' }}>Únete gratis</Link>
             </>
           )}
         </div>
 
-        <button onClick={() => setOpen(!open)} style={{ display:'none', background:'none', color:'#fff', fontSize:22 }} className="ham">
-          {open ? '✕' : '☰'}
+        <button
+          type="button"
+          onClick={() => setOpen((current) => !current)}
+          aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
+          aria-expanded={open}
+          aria-controls="menu-movil"
+          style={{ display: 'none', minWidth: 44, minHeight: 44, background: 'none', color: '#fff', fontSize: 20 }}
+          className="ham"
+        >
+          <span aria-hidden="true">{open ? '✕' : '☰'}</span>
         </button>
       </div>
 
       {open && (
-        <div style={{ background:'rgba(10,22,40,.98)', padding:'12px 20px 20px', borderTop:'1px solid rgba(255,255,255,.07)' }}>
+        <div id="menu-movil" style={{ background: 'rgba(10,22,40,.99)', padding: '8px 20px 20px', borderTop: '1px solid rgba(255,255,255,.08)' }}>
           {user ? (
             <>
-              {NAV_LINKS.map(l => (
-                <button key={l.to} onClick={() => { navigate(l.to); setOpen(false) }} style={{ display:'block', width:'100%', background:'none', color:'rgba(255,255,255,.8)', fontSize:15, padding:'11px 0', textAlign:'left', borderBottom:'1px solid rgba(255,255,255,.05)' }}>{l.label}</button>
-              ))}
-              <button onClick={() => { setUser(null); navigate('/'); setOpen(false) }} style={{ marginTop:10, width:'100%', padding:'11px', borderRadius:8, background:'rgba(255,255,255,.08)', color:'rgba(255,255,255,.7)', fontSize:14 }}>Salir</button>
+              {NAV.map(([to, label]) => <NavLink key={to} to={to} mobile>{label}</NavLink>)}
+              <NavLink to="/perfil" mobile>Mi perfil</NavLink>
+              <NavLink to="/soporte" mobile>Soporte</NavLink>
+              {isAdmin && (
+                <NavLink to={user.role === 'superadmin' ? '/admin' : '/admin/club'} mobile>
+                  {user.role === 'superadmin' ? 'Panel Admin' : 'Mi club'}
+                </NavLink>
+              )}
+              <button onClick={handleSignOut} style={{ marginTop: 10, width: '100%', minHeight: 46, padding: '11px', borderRadius: 8, background: 'rgba(255,255,255,.1)', color: '#fff', fontSize: 13 }}>Salir</button>
             </>
           ) : (
             <>
-              <button onClick={() => { navigate('/login'); setOpen(false) }} style={{ display:'block', width:'100%', background:'none', color:'rgba(255,255,255,.8)', fontSize:15, padding:'12px 0', textAlign:'left' }}>Entrar</button>
-              <button onClick={() => { navigate('/registro'); setOpen(false) }} style={{ marginTop:8, width:'100%', padding:'12px', borderRadius:8, background:'linear-gradient(135deg,#00873D,#5DB827)', color:'#fff', fontSize:14, fontWeight:700 }}>Únete gratis</button>
+              <NavLink to="/soporte" mobile>Soporte</NavLink>
+              <NavLink to="/login" mobile>Entrar</NavLink>
+              <Link to="/registro" onClick={() => setOpen(false)} style={{ marginTop: 10, width: '100%', minHeight: 46, padding: '12px', borderRadius: 8, background: '#00873D', color: '#fff', fontSize: 14, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>Únete gratis</Link>
             </>
           )}
         </div>
       )}
+
+      {signOutError && <div role="alert" style={{ maxWidth: 1100, margin: '0 auto 10px', padding: '8px 10px', borderRadius: 7, background: '#FDF0F0', color: '#A52828', fontSize: 12 }}>{signOutError}</div>}
       <style>{`@media(max-width:768px){.desk-nav{display:none!important}.ham{display:block!important}}`}</style>
     </nav>
   )

@@ -1,1 +1,1 @@
-export { RegistrarResultado as default } from './Torneos.jsx'
+export { RegistrarResultado as default } from './Pages.jsx'

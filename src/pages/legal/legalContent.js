@@ -1,0 +1,5 @@
+export const TERMS_VERSION = '2026-08-10'
+export const PRIVACY_VERSION = '2026-08-10'
+export const COMMUNITY_RULES_VERSION = '2026-08-10'
+export const LEGAL_UPDATED_LABEL = '10 de agosto de 2026'
+export const SUPPORT_EMAIL = import.meta.env.VITE_SUPPORT_EMAIL || 'hola@canchapadel.mx'

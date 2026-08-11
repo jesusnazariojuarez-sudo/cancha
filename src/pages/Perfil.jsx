@@ -1,1 +1,1 @@
-export { Perfil as default } from './Torneos.jsx'
+export { Perfil as default } from './Pages.jsx'
