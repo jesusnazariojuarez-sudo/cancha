@@ -55,19 +55,28 @@ Opción B (sin CLI): abre **SQL Editor** en el panel de Supabase, pega el conten
 `supabase/migrations/202608100001_initial.sql` y ejecútalo. Es una sola transacción: o entra
 todo o no entra nada.
 
-Verifica después, en el SQL Editor:
+Verifica después pegando `scripts/verify-migration.sql` completo en el SQL Editor (o con
+`psql "$DATABASE_URL" -f scripts/verify-migration.sql`). Comprueba de una vez las 17 tablas,
+que ninguna se quede sin RLS, que ninguna tenga RLS sin políticas, que estén las 25 funciones
+de la aplicación y que `local_today()` devuelva la fecha de Acapulco. Si algo falta, lanza una
+excepción enumerando exactamente qué; si todo está bien, devuelve una fila de resumen.
 
-```sql
-select count(*) from pg_tables where schemaname = 'public';        -- debe dar 17
-select count(*) from pg_proc  where pronamespace = 'public'::regnamespace;  -- ~22 funciones
-select tablename, rowsecurity from pg_tables where schemaname = 'public' and not rowsecurity;
+Debe terminar en:
+
+```
+ veredicto    | tablas | tablas_sin_rls | funciones_propias | politicas_rls | vistas
+--------------+--------+----------------+-------------------+---------------+--------
+ MIGRACION OK |     17 |              0 |                25 |            28 |      1
 ```
 
-La tercera consulta **debe devolver cero filas**. Si devuelve alguna tabla, hay RLS apagado y
-no debes continuar.
+No cuentes las funciones con `select count(*) from pg_proc where pronamespace =
+'public'::regnamespace`: devuelve unas 280, porque pgcrypto, pg_trgm y btree_gist instalan las
+suyas en `public`. El script excluye los objetos que pertenecen a una extensión.
+
+Si `tablas_sin_rls` no es 0, hay RLS apagado y no debes continuar.
 
 - [ ] Migración aplicada
-- [ ] 17 tablas, todas con RLS
+- [ ] `verify-migration.sql` en MIGRACION OK
 
 ---
 
