@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../App.jsx'
 import {
   cancelReservation, confirmReservation, createCancha, getClubByAdmin,
-  getClubReservations, updateCancha, updateClub, uploadClubPhoto,
+  getClubReservations, localISODate, updateCancha, updateClub, uploadClubPhoto,
 } from '../../lib/supabase.js'
 
 const card = { background: '#fff', border: '1px solid #DCE5D8', borderRadius: 14, padding: 18, boxShadow: '0 2px 8px rgba(10,22,40,.05)' }
@@ -25,7 +25,7 @@ export default function ClubAdmin() {
   const [club, setClub] = useState(null)
   const [form, setForm] = useState({})
   const [reservations, setReservations] = useState([])
-  const [date, setDate] = useState(new Date().toISOString().slice(0, 10))
+  const [date, setDate] = useState(localISODate())
   const [loading, setLoading] = useState(true)
   const [working, setWorking] = useState(false)
   const [error, setError] = useState('')

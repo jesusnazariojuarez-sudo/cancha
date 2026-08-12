@@ -12,7 +12,13 @@ import {
 const card = { background: '#fff', border: '1px solid #DCE5D8', borderRadius: 15, padding: 18, boxShadow: '0 2px 9px rgba(10,22,40,.05)' }
 const button = { minHeight: 44, padding: '10px 16px', borderRadius: 9, background: '#00873D', color: '#fff', fontWeight: 800, fontSize: 13 }
 const input = { width: '100%', minHeight: 44, padding: '10px 12px', borderRadius: 9, border: '1px solid #A9BBA4', background: '#fff', color: '#0A1628' }
-const today = () => new Date().toISOString().slice(0, 10)
+// Fecha local del dispositivo. `toISOString()` devuelve UTC y en Acapulco (UTC-6)
+// adelanta el día a partir de las 18:00 locales, invalidando fechas correctas.
+const today = () => {
+  const now = new Date()
+  const pad = (value) => String(value).padStart(2, '0')
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`
+}
 const messageFor = (error, fallback) => error?.message || fallback
 
 function Page({ title, intro, actions, children }) {

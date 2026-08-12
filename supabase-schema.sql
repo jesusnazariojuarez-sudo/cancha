@@ -283,6 +283,18 @@ returns boolean language sql stable security definer set search_path = '' as $$
   );
 $$;
 
+-- Cancha opera en Acapulco (America/Mexico_City). El servidor corre en UTC, por lo
+-- que toda validación de calendario debe usar la fecha local de la sede.
+create or replace function public.local_today()
+returns date language sql stable set search_path = '' as $$
+  select (now() at time zone 'America/Mexico_City')::date;
+$$;
+
+create or replace function public.local_now()
+returns timestamp language sql stable set search_path = '' as $$
+  select now() at time zone 'America/Mexico_City';
+$$;
+
 create or replace function public.handle_new_user()
 returns trigger language plpgsql security definer set search_path = '' as $$
 declare
@@ -355,7 +367,7 @@ declare
   v_result public.reservations;
 begin
   if v_user is null then raise exception 'Autenticación requerida' using errcode = '28000'; end if;
-  if p_fecha < current_date or p_fecha > current_date + 180 then raise exception 'Fecha fuera de rango' using errcode = '22007'; end if;
+  if p_fecha < public.local_today() or p_fecha > public.local_today() + 180 then raise exception 'Fecha fuera de rango' using errcode = '22007'; end if;
   if p_hora_inicio >= p_hora_fin then raise exception 'Horario inválido' using errcode = '22007'; end if;
   v_hours := extract(epoch from (p_hora_fin - p_hora_inicio)) / 3600;
   if v_hours < 1 or v_hours > 3 then raise exception 'La reserva debe durar entre 1 y 3 horas' using errcode = '22023'; end if;
@@ -396,7 +408,7 @@ begin
   select * into v_row from public.reservations where id = p_reservation_id for update;
   if not found then raise exception 'Reserva no encontrada' using errcode = 'P0002'; end if;
   if v_user <> v_row.player_id and not public.is_club_admin(v_row.club_id) then raise exception 'No autorizado' using errcode = '42501'; end if;
-  if v_user = v_row.player_id and (v_row.fecha + v_row.hora_inicio) < localtimestamp + interval '24 hours' then
+  if v_user = v_row.player_id and (v_row.fecha + v_row.hora_inicio) < public.local_now() + interval '24 hours' then
     raise exception 'La cancelación en app requiere 24 horas de anticipación' using errcode = '22023';
   end if;
   update public.reservations set status = 'cancelled', updated_at = now() where id = v_row.id returning * into v_row;
@@ -441,7 +453,7 @@ declare v_user uuid := auth.uid(); v_result public.matches; v_p1_sets int; v_p2_
 begin
   if v_user is null then raise exception 'Autenticación requerida' using errcode = '28000'; end if;
   if p_player2_id = v_user or p_winner_id not in (v_user, p_player2_id) then raise exception 'Participantes inválidos' using errcode = '22023'; end if;
-  if p_fecha > current_date or p_fecha < current_date - 30 then raise exception 'Fecha inválida' using errcode = '22007'; end if;
+  if p_fecha > public.local_today() or p_fecha < public.local_today() - 30 then raise exception 'Fecha inválida' using errcode = '22007'; end if;
   if jsonb_typeof(p_sets) <> 'array' or jsonb_array_length(p_sets) not between 2 and 3 then raise exception 'Se requieren 2 o 3 sets' using errcode = '22023'; end if;
   if exists (
     select 1 from jsonb_array_elements(p_sets) s
@@ -526,7 +538,7 @@ declare v_t public.tournaments; v_result public.tournament_players; v_count int;
 begin
   if v_user is null then raise exception 'Autenticación requerida' using errcode = '28000'; end if;
   select * into v_t from public.tournaments where id = p_tournament_id for update;
-  if not found or v_t.status <> 'open' or v_t.fecha_inicio < current_date then raise exception 'Torneo no disponible' using errcode = 'P0002'; end if;
+  if not found or v_t.status <> 'open' or v_t.fecha_inicio < public.local_today() then raise exception 'Torneo no disponible' using errcode = 'P0002'; end if;
   select count(*) into v_count from public.tournament_players where tournament_id = v_t.id;
   if v_count >= v_t.max_players then raise exception 'Torneo lleno' using errcode = '22023'; end if;
   insert into public.tournament_players(tournament_id, player_id) values (v_t.id, v_user)
@@ -542,7 +554,7 @@ declare v_match public.open_matches; v_result public.open_match_players; v_user 
 begin
   if v_user is null then raise exception 'Autenticación requerida' using errcode = '28000'; end if;
   select * into v_match from public.open_matches where id = p_open_match_id for update;
-  if not found or v_match.status <> 'open' or v_match.spots_libres <= 0 or v_match.fecha < current_date then
+  if not found or v_match.status <> 'open' or v_match.spots_libres <= 0 or v_match.fecha < public.local_today() then
     raise exception 'Open Match no disponible' using errcode = 'P0002';
   end if;
   if v_match.organizer_id = v_user then raise exception 'Ya eres el organizador' using errcode = '22023'; end if;
@@ -564,7 +576,7 @@ create or replace function public.create_open_match(
 declare v_user uuid := auth.uid(); v_result public.open_matches;
 begin
   if v_user is null then raise exception 'Autenticación requerida' using errcode = '28000'; end if;
-  if p_fecha < current_date or p_fecha > current_date + 90 then raise exception 'Fecha inválida' using errcode = '22007'; end if;
+  if p_fecha < public.local_today() or p_fecha > public.local_today() + 90 then raise exception 'Fecha inválida' using errcode = '22007'; end if;
   if p_nivel_min < 1 or p_nivel_max > 7 or p_nivel_min > p_nivel_max then raise exception 'Nivel inválido' using errcode = '22023'; end if;
   if p_spots_total not between 1 and 3 or p_costo_pp < 0 then raise exception 'Datos inválidos' using errcode = '22023'; end if;
   if not exists (select 1 from public.clubs where id = p_club_id and activo and verificado) then raise exception 'Club no disponible' using errcode = 'P0002'; end if;
@@ -759,7 +771,8 @@ grant execute on function public.create_reservation(uuid,date,time,time,uuid), p
   public.submit_match_result(uuid,uuid,jsonb,date,uuid,uuid), public.confirm_match_result(uuid,boolean),
   public.join_tournament(uuid), public.join_open_match(uuid), public.create_open_match(uuid,date,time,numeric,numeric,public.play_mode,integer,integer,uuid),
   public.find_partners(numeric,public.play_mode,text), public.send_partner_invitation(uuid,text), public.respond_partner_invitation(uuid,boolean),
-  public.get_pending_partner_invitations(), public.get_club_stats(), public.record_legal_acceptance(text,text) to authenticated;
+  public.get_pending_partner_invitations(), public.get_club_stats(), public.record_legal_acceptance(text,text),
+  public.local_today(), public.local_now() to authenticated;
 grant execute on function public.mark_reservation_paid(uuid,text,text) to service_role;
 
 commit;

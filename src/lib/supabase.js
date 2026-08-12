@@ -37,6 +37,13 @@ const IMAGE_TYPES = new Map([
   ['image/jpeg', 'jpg'], ['image/png', 'png'], ['image/webp', 'webp'],
 ])
 
+// Fecha local del dispositivo en formato ISO. `toISOString()` normaliza a UTC y en
+// Acapulco (UTC-6) adelanta el día desde las 18:00 locales, ocultando actividad de hoy.
+export function localISODate(date = new Date()) {
+  const pad = (value) => String(value).padStart(2, '0')
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
+}
+
 function configurationFailure() {
   return isSupabaseConfigured ? null : { data: null, error: new Error(supabaseConfigurationError) }
 }
@@ -254,7 +261,7 @@ export const getOpenMatches = async () => supabase
   .from('open_matches')
   .select('*, clubs(nombre,zona), profiles!open_matches_organizer_id_fkey(nombre,nivel), open_match_players(count)')
   .in('status', ['open', 'full'])
-  .gte('fecha', new Date().toISOString().slice(0, 10))
+  .gte('fecha', localISODate())
   .order('fecha')
   .order('hora')
 
