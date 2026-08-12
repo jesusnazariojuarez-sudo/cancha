@@ -29,6 +29,10 @@ Asignar severidad: SEV-1 (datos/seguridad/indisponibilidad total), SEV-2 (flujo 
 - Solicitudes de datos/ARCO requieren verificación de identidad y registro de fecha/respuesta.
 - La eliminación automática debe monitorear errores; fallos nunca se presentan al usuario como éxito.
 - No extraer emails/teléfonos para marketing sin una base y consentimiento independientes.
+- Ejecutar mensualmente `select public.purge_expired_data();` desde un job con `service_role`; nunca desde el cliente.
+- Alertar si la purga falla o deja de ejecutarse durante 40 días.
+- Verificar cada seis meses la matriz de [privacidad y retención](./privacy-and-retention.md).
+- No iniciar datos reales hasta confirmar domicilio, correo público y backups con ciclo máximo de 35 días.
 
 ## Cierre de incidente
 

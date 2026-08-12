@@ -12,7 +12,7 @@ Este documento registra qué debe existir; no debe contener los secretos mismos.
 
 ## Apple Developer y App Store Connect
 
-- [ ] Titular legal del Apple Developer Program: `[POR DEFINIR POR EL DUEÑO]`.
+- [ ] Titular legal del Apple Developer Program: `Jesús Nazario Juárez`; confirmar que el alta de Apple coincida exactamente.
 - [ ] Tipo de membresía: `[INDIVIDUAL / ORGANIZACIÓN — POR DEFINIR]`.
 - [ ] Membresía activa y acuerdos pendientes aceptados por Account Holder.
 - [ ] Team ID registrado en el inventario seguro: `[POR DEFINIR]`.
@@ -35,7 +35,7 @@ Apple documenta uploads desde Xcode/Transporter y versiones soportadas aquí: ht
 
 ## Google Play Console y firma Android
 
-- [ ] Titular legal de Play Console: `[POR DEFINIR POR EL DUEÑO]`.
+- [ ] Titular legal de Play Console: `Jesús Nazario Juárez`; confirmar que la verificación de Google coincida exactamente.
 - [ ] Tipo y fecha de alta: `[PERSONAL/ORGANIZACIÓN Y FECHA — POR DEFINIR]`.
 - [ ] Verificación de identidad, contacto y dispositivo completada.
 - [ ] Confirmado si la cuenta personal está sujeta a 12 testers durante 14 días.
@@ -90,4 +90,3 @@ Las reservas de cancha son servicios físicos y no deben usar IAP/Play Billing: 
 - Resultado de upload firmado a TestFlight y Play Internal Testing.
 - Comprobación pública de URLs legales y archivos `.well-known`.
 - Registro de quién puede revocar o rotar cada credencial.
-

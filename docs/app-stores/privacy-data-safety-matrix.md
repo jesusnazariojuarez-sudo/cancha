@@ -2,7 +2,7 @@
 
 Estado: evaluación conservadora del código y schema auditados. Debe repetirse sobre el binario final, SDKs transitivos, configuración de Supabase y proveedor de pagos.
 
-No seleccionar respuestas definitivas en las consolas hasta que el dueño confirme retención, contratos con proveedores, países, uso secundario y funciones incluidas en el build.
+Responsable confirmado: Jesús Nazario Juárez. Teléfono de privacidad y soporte: +52 744 296 0920. La retención y el modelo de cuenta administrada por tutor fueron definidos el 10 de agosto de 2026. No seleccionar respuestas definitivas hasta confirmar domicilio, correo operativo, contratos con proveedores, países y el binario final.
 
 ## Evidencia observada
 
@@ -23,6 +23,7 @@ No seleccionar respuestas definitivas en las consolas hasta que el dueño confir
 | Contraseña | Enviada directamente a Supabase Auth; no debe almacenarse en tablas de app. | No tiene categoría separada; explicar proveedor en política | No declarar como texto libre; cubrir autenticación y seguridad | Sí | Account security | Confirmar TLS, política de reset y que logs nunca capturan contraseña. |
 | UUID de usuario | Generado por Supabase y usado en todas las relaciones. | Identifiers → User ID | Personal info → User IDs | Sí | App functionality; Account management | Declarar como recolectado. |
 | Teléfono | Campo opcional en perfiles; usado en consulta de reservas de club. | Contact Info → Phone Number | Personal info → Phone number | Sí | App functionality; Support/booking | Confirmar si el release permite capturarlo y quién puede verlo. |
+| Nombre del padre, madre o tutor | Requerido sólo si una persona adulta administra la cuenta de un menor; no es público. | Contact Info → Name / Other Data | Personal info → Name / Other info | Sí | Account management; Safety; Legal compliance | Declarar obligatorio únicamente para cuentas de menores; schema y vistas impiden su publicación. |
 | Zona declarada | Usuario elige zona de Acapulco; no usa GPS. | Evaluar Coarse Location de forma conservadora | Location → Approximate location | Sí | Personalization; App functionality | Confirmar interpretación en consola; aclarar que es manual, no ubicación del dispositivo. |
 | Nivel, modo y preferencias | Perfil deportivo para matching. | Other Data / Other User Content, según formulario vigente | Personal info → Other info | Sí | Personalization; App functionality | Explicar lógica y visibilidad. |
 | Avatar | Función de upload y URL pública contempladas. | User Content → Photos or Videos | Photos and videos → Photos | Sí | App functionality; Personalization | Declarar solo si se activa; definir borrado y moderación. |
@@ -32,7 +33,7 @@ No seleccionar respuestas definitivas en las consolas hasta que el dueño confir
 | Resultados y ELO | Partidos, marcador, ganador, wins/losses y ranking. | User Content / Other Data | App activity → Other user-generated content | Sí | App functionality | Definir verificación, disputas y retención. |
 | Reservas | Jugadores, club, cancha, fecha/hora, precio, partner y notas. | Purchases → Purchase History; Other Data | Financial info → Purchase history; App activity | Sí | App functionality | Declarar cuando la reserva sea real; definir cancelación y retención. |
 | Identificador de pago | `stripe_id` previsto; no hay flujo live verificado. | Purchases → Purchase History | Financial info → Purchase history | Sí | App functionality; Fraud prevention | Confirmar proveedor y webhook. No almacenar tarjeta/CVV. |
-| Datos de tarjeta | No observados ni deben tocar el frontend/DB propio. | No recolectado por Cancha si el PSP lo procesa fuera del control del desarrollador; verificar reglas de Apple | No recolectado por Cancha si el PSP lo procesa y la definición aplicable lo permite; revisar SDK | No por Cancha | Payment processing | Confirmar integración real, DPA y comportamiento del SDK antes de contestar. |
+| Datos de tarjeta | No observados ni deben tocar el frontend/DB propio. | No recolectado por Acancha si el PSP lo procesa fuera del control del desarrollador; verificar reglas de Apple | No recolectado por Acancha si el PSP lo procesa y la definición aplicable lo permite; revisar SDK | No por Acancha | Payment processing | Confirmar integración real, DPA y comportamiento del SDK antes de contestar. |
 | Diagnósticos/crashes | No SDK observado. | No recolectado en baseline | No recolectado en baseline | — | — | Recalcular si se añade Sentry/Crashlytics u otro SDK. |
 | Analytics/uso | No SDK observado. | No recolectado en baseline | No recolectado en baseline | — | — | Recalcular si Hostinger, wrapper o SDK añade telemetría. |
 | Device/Advertising ID | No observado. | No tracking; no IDFA observado | No advertising ID observado | — | — | No añadir AdSupport/ads sin nueva revisión. |
@@ -60,7 +61,7 @@ Guía oficial del formulario: https://support.google.com/googleplay/android-deve
 
 ## Account deletion y retención
 
-La eliminación técnica existe en app/web y Edge Function: revalida JWT, elimina avatars, borra Auth y aplica cascadas/desasociación. Sigue pendiente la aprobación humana de la política de retención.
+La eliminación técnica existe en app/web y Edge Function: revalida JWT, elimina avatars, borra Auth y aplica cascadas/desasociación. La política aprobada está en `docs/privacy-and-retention.md` y la purga periódica se implementa mediante `public.purge_expired_data()`.
 
 Antes de marcar cumplimiento:
 
@@ -69,8 +70,8 @@ Antes de marcar cumplimiento:
 - [x] Endpoint privilegiado que elimina `auth.users`, avatar y datos asociados por reglas explícitas.
 - [x] Ruta web pública `/eliminar-cuenta` preparada para el dominio final requerido por Google.
 - [x] Confirmación al usuario sólo después de respuesta servidor y estado auditable de la solicitud.
-- [ ] Tabla de retención por categoría, motivo, periodo y responsable aprobada por el dueño/asesor legal.
-- [ ] Privacidad explica excepciones legales de retención.
+- [x] Tabla de retención por categoría, motivo y periodo aprobada por el dueño; queda revisión de asesoría legal.
+- [x] Privacidad explica periodos y excepciones legales de retención.
 - [x] Avatars personales se incluyen en borrado; fotos operativas de clubes permanecen ligadas al club, no al admin que las subió.
 
 Apple requiere eliminación dentro de la app cuando existe creación de cuenta: https://developer.apple.com/app-store/review/guidelines/#data-collection-and-storage
@@ -81,13 +82,13 @@ Google exige ruta in-app y recurso web externo, además de eliminar datos asocia
 
 Perfiles, fotos, mensajes, comentarios y resultados pueden constituir contenido generado por usuarios. Antes de habilitarlos públicamente:
 
-- [ ] Términos aceptados antes de crear/subir UGC.
-- [ ] Definición de contenido y conducta prohibidos.
+- [x] Términos aceptados antes de crear/subir UGC.
+- [x] Definición de contenido y conducta prohibidos.
 - [ ] Filtro preventivo razonable.
 - [x] Reporte in-app de perfiles con motivo y detalles.
 - [x] Bloqueo de usuarios aplicado a matching, invitaciones y Open Matches.
 - [ ] Cola de moderación, evidencias, apelaciones y SLA definidos.
-- [ ] Contacto público de seguridad/soporte.
+- [x] Teléfono público de seguridad/soporte; correo operativo pendiente.
 
 Apple UGC Guideline 1.2: https://developer.apple.com/app-store/review/guidelines/#user-generated-content
 
@@ -95,11 +96,10 @@ Google Play UGC Policy: https://support.google.com/googleplay/android-developer/
 
 ## Aprobaciones pendientes del dueño
 
-- Titular/controlador de datos y contacto de privacidad.
+- Domicilio del responsable y correo operativo público.
 - Territorios y leyes aplicables.
-- Periodos y bases de retención.
 - Encargados/subencargados y transferencias internacionales.
-- Política para menores y edad mínima.
+- Cumplimiento Families/menores y QA del flujo de cuenta administrada por tutor.
 - Fines secundarios, comunicaciones y marketing.
 - Proveedor de pagos y soporte de disputas/reembolsos.
 - Responsable y SLA de moderación.

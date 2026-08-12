@@ -28,7 +28,7 @@ Google exige credenciales reusables e instrucciones en inglés: https://support.
 Copiar solo después de sustituir todos los placeholders y verificar el build.
 
 ```text
-Cancha is a padel community app focused on Acapulco, Mexico.
+Acancha is a padel community app focused on Acapulco, Mexico.
 
 DEMO ACCESS
 Player account
@@ -65,8 +65,11 @@ The in-app path is: [EXACT NAVIGATION]. The external privacy/deletion resource i
 USER-GENERATED CONTENT
 Users can report content/users at: [EXACT NAVIGATION], block users at: [EXACT NAVIGATION], and contact support at: [PUBLIC SUPPORT URL]. Moderation is handled by: [OWNER-CONFIRMED PROCESS, WITHOUT PERSONAL SECRETS].
 
+MINORS
+Acancha has no minimum sporting participation age. A minor's account must be created, consented to, and supervised by their parent or legal guardian. The registration flow records this account mode and a separate guardian acceptance. [ADD THE VERIFIED CHILD-SAFETY AND MODERATION PROCESS BEFORE SUBMISSION].
+
 BACKEND AND SUPPORT
-The production review backend will remain available throughout review. Support contact: [OWNER-CONFIRMED EMAIL/PHONE].
+The production review backend will remain available throughout review. Support phone: +52 744 296 0920. Support email: [OWNER-CONFIRMED OPERATIONAL EMAIL].
 
 NON-OBVIOUS NATIVE FEATURES
 [LIST ONLY FEATURES PRESENT IN THIS BUILD, OR WRITE "None"].
@@ -111,4 +114,3 @@ Special instructions
 - [ ] Backend, imágenes y rutas legales cargan desde otra red.
 - [ ] Las instrucciones coinciden con labels reales del build ES-MX.
 - [ ] No se requieren acciones manuales del equipo durante revisión.
-

@@ -47,9 +47,9 @@ Apple notification authorization: https://developer.apple.com/documentation/user
 
 Estos textos no autorizan añadir el permiso; son borradores sujetos al build final.
 
-- Fotos/avatar: `Cancha usa la foto que elijas para mostrarla como avatar en tu perfil.`
-- Fotos de club: `Cancha usa las fotos que elijas para mostrar las instalaciones del club que administras.`
-- Notificaciones: `Cancha puede avisarte sobre cambios relevantes en encuentros y reservas. Puedes desactivarlas cuando quieras.`
+- Fotos/avatar: `Acancha usa la foto que elijas para mostrarla como avatar en tu perfil.`
+- Fotos de club: `Acancha usa las fotos que elijas para mostrar las instalaciones del club que administras.`
+- Notificaciones: `Acancha puede avisarte sobre cambios relevantes en encuentros y reservas. Puedes desactivarlas cuando quieras.`
 
 No usar textos genéricos como “para mejorar tu experiencia”.
 

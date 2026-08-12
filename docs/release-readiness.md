@@ -1,4 +1,4 @@
-# Release readiness — Cancha
+# Release readiness — Acancha
 
 Fecha de baseline: 9 de agosto de 2026.
 
@@ -10,6 +10,8 @@ Fecha de baseline: 9 de agosto de 2026.
 
 El baseline crítico fue corregido en el repositorio: existe esquema RLS validado en PostgreSQL temporal, flujos reales sin mocks, PWA completa, proyectos Capacitor iOS/Android, eliminación de cuenta, reporte/bloqueo, CI, pruebas y documentación operativa. `npm run check`, `npm run test:schema`, `npx cap sync` y `npm audit` pasan localmente.
 
+Titular confirmado: Jesús Nazario Juárez. Soporte telefónico: +52 744 296 0920. La retención quedó definida y el registro distingue cuentas propias de cuentas de menores administradas por madre, padre o tutor. Siguen pendientes el domicilio y correo públicos, revisión jurídica, cumplimiento operativo de menores/Families, credenciales y backend real.
+
 La decisión continúa en NO-GO público exclusivamente porque faltan despliegue/QA con infraestructura real, identidad y textos legales aprobados, dominio/soporte, firma/cuentas de tienda y artefactos instalados desde TestFlight/Internal Testing. El release gate enumera estos datos en vez de permitir una declaración falsa de “100%”.
 
 La meta realista para el 10 de agosto de 2026 es:
@@ -20,6 +22,22 @@ La meta realista para el 10 de agosto de 2026 es:
 4. Paquete de metadata, privacidad, soporte y review preparado con placeholders resueltos por el dueño.
 
 La meta no es prometer disponibilidad pública mañana. Esa fecha depende de revisión externa y, para determinadas cuentas personales de Google, de un periodo obligatorio de pruebas.
+
+## Segunda revisión técnica — 10 de agosto de 2026 (cierre de proyecto)
+
+Una auditoría posterior encontró que **todas las pruebas pasaban y la app aun así tenía tres
+defectos que rompían flujos centrales en ejecución**: la confirmación de resultados fallaba
+siempre, llenar el último lugar de un Open Match fallaba, y el calendario de reservas mostraba
+todos los horarios como libres. Los tres están corregidos y ahora existe una batería que los
+ejecuta de verdad (ver [TESTING.md](./TESTING.md) y [FINAL_AUDIT.md](./FINAL_AUDIT.md)).
+
+También se aplicó la identidad Acancha: el logotipo entregado por el dueño es ahora la fuente
+única de iconos, splash, favicon, Open Graph y assets de tienda.
+
+La decisión **sigue en NO-GO público**, pero la razón cambió: ya no hay defectos conocidos en
+el repositorio. Lo que falta es infraestructura y decisiones humanas: backend Supabase
+desplegado, dominio conectado, variables reales, firma de binarios y el tipo/fecha de la cuenta
+de Google Play.
 
 ## Baseline técnico observado
 
