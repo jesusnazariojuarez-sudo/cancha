@@ -30,6 +30,15 @@ test('legal and account routes are registered', async () => {
   for (const route of ['/privacidad', '/terminos', '/soporte', '/normas-comunidad', '/eliminar-cuenta', '/recuperar-contrasena']) assert.ok(app.includes(`path="${route}"`))
 })
 
+test('the canonical URL follows the route', async () => {
+  // La canónica del HTML es fija. Si la SPA deja de reescribirla, todas las
+  // rutas vuelven a declararse como duplicado de la portada.
+  const app = await readFile(new URL('../src/App.jsx', import.meta.url), 'utf8')
+  assert.match(app, /link\[rel="canonical"\]/)
+  assert.match(app, /<CanonicalUrl \/>/)
+  assert.match(app, /useLocation/)
+})
+
 test('court availability is read through the RPC, never straight off the table', async () => {
   // RLS sólo deja ver las reservas propias. Si el calendario vuelve a consultar
   // `reservations` directamente, mostrará todos los horarios como libres.

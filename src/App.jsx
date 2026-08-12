@@ -1,5 +1,5 @@
 import React, { useState, useEffect, createContext, useContext } from 'react'
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { supabase, getProfile, getSession, isSupabaseConfigured } from './lib/supabase.js'
 
 // Pages
@@ -38,6 +38,25 @@ function AdminGuard({ children, role }) {
   if (role === 'superadmin' && user.role !== 'superadmin') return <Navigate to="/dashboard" replace />
   if (role === 'club_admin' && !['club_admin','superadmin'].includes(user.role)) return <Navigate to="/dashboard" replace />
   return children
+}
+
+// index.html declara una canónica fija en la portada. Como la SPA nunca recarga
+// el documento, toda ruta profunda se anunciaba a los buscadores como duplicado
+// de la portada. Aquí se reescribe en cada navegación.
+function CanonicalUrl() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    const base = (import.meta.env.VITE_APP_URL?.trim() || window.location.origin).replace(/\/+$/, '')
+    let link = document.head.querySelector('link[rel="canonical"]')
+    if (!link) {
+      link = document.createElement('link')
+      link.rel = 'canonical'
+      document.head.appendChild(link)
+    }
+    // Sin query ni fragmento: son variantes de la misma página, no páginas nuevas.
+    link.setAttribute('href', `${base}${pathname}`)
+  }, [pathname])
+  return null
 }
 
 function Loader() {
@@ -127,6 +146,7 @@ export default function App() {
   return (
     <AuthContext.Provider value={{ user, setUser, loading }}>
       <BrowserRouter>
+        <CanonicalUrl />
         <Routes>
           {/* Públicas */}
           <Route path="/" element={<Landing />} />
