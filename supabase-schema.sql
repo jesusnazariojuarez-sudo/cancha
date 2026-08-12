@@ -21,6 +21,8 @@ create table public.profiles (
   email text unique not null check (email = lower(email)),
   nombre text not null check (char_length(nombre) between 2 and 80),
   telefono text check (telefono is null or char_length(telefono) between 7 and 24),
+  account_holder_type text not null default 'self' check (account_holder_type in ('self', 'guardian')),
+  guardian_name text check (guardian_name is null or char_length(guardian_name) between 2 and 80),
   avatar_url text,
   nivel numeric(3,1) not null default 3.0 check (nivel between 1.0 and 7.0),
   modo public.play_mode not null default 'Ambos',
@@ -33,7 +35,11 @@ create table public.profiles (
   discoverable boolean not null default true,
   public_profile boolean not null default false,
   created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
+  updated_at timestamptz not null default now(),
+  check (
+    (account_holder_type = 'self' and guardian_name is null)
+    or (account_holder_type = 'guardian' and guardian_name is not null)
+  )
 );
 
 create table public.clubs (
@@ -201,7 +207,7 @@ create table public.club_ratings (
 
 create table public.legal_acceptances (
   user_id uuid not null references public.profiles(id) on delete cascade,
-  document_type text not null check (document_type in ('terms', 'privacy', 'community')),
+  document_type text not null check (document_type in ('terms', 'privacy', 'community', 'guardian')),
   document_version text not null check (document_version ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'),
   accepted_at timestamptz not null default now(),
   revoked_at timestamptz,
@@ -302,6 +308,8 @@ declare
   v_nivel numeric := 3.0;
   v_modo public.play_mode := 'Ambos';
   v_zona text := 'Zona Diamante';
+  v_account_holder_type text := 'self';
+  v_guardian_name text;
 begin
   v_nombre := left(coalesce(nullif(trim(new.raw_user_meta_data->>'nombre'), ''), split_part(new.email, '@', 1)), 80);
   begin
@@ -314,9 +322,16 @@ begin
   if nullif(trim(new.raw_user_meta_data->>'zona'), '') is not null then
     v_zona := left(trim(new.raw_user_meta_data->>'zona'), 80);
   end if;
+  if new.raw_user_meta_data->>'account_holder_type' = 'guardian' then
+    v_account_holder_type := 'guardian';
+    v_guardian_name := left(coalesce(nullif(trim(new.raw_user_meta_data->>'guardian_name'), ''), ''), 80);
+    if char_length(v_guardian_name) < 2 then
+      raise exception 'Se requiere el nombre de la madre, padre o tutor' using errcode = '22023';
+    end if;
+  end if;
 
-  insert into public.profiles (id, email, nombre, nivel, modo, zona)
-  values (new.id, lower(new.email), v_nombre, v_nivel, v_modo, v_zona);
+  insert into public.profiles (id, email, nombre, nivel, modo, zona, account_holder_type, guardian_name, discoverable)
+  values (new.id, lower(new.email), v_nombre, v_nivel, v_modo, v_zona, v_account_holder_type, v_guardian_name, v_account_holder_type = 'self');
   if coalesce(new.raw_user_meta_data->>'terms_accepted_version', '') ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' then
     insert into public.legal_acceptances(user_id, document_type, document_version)
     values (new.id, 'terms', new.raw_user_meta_data->>'terms_accepted_version');
@@ -328,6 +343,11 @@ begin
   if coalesce(new.raw_user_meta_data->>'community_rules_accepted_version', '') ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' then
     insert into public.legal_acceptances(user_id, document_type, document_version)
     values (new.id, 'community', new.raw_user_meta_data->>'community_rules_accepted_version');
+  end if;
+  if v_account_holder_type = 'guardian'
+     and coalesce(new.raw_user_meta_data->>'guardian_consent_version', '') ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' then
+    insert into public.legal_acceptances(user_id, document_type, document_version)
+    values (new.id, 'guardian', new.raw_user_meta_data->>'guardian_consent_version');
   end if;
   return new;
 end;
@@ -342,10 +362,13 @@ begin
   if current_user in ('postgres', 'supabase_admin') or auth.role() = 'service_role' or public.is_superadmin() then
     return new;
   end if;
-  if (new.id, new.email, new.elo, new.wins, new.losses, new.role, new.activo, new.created_at)
+  if (new.id, new.email, new.account_holder_type, new.guardian_name, new.elo, new.wins, new.losses, new.role, new.activo, new.created_at)
      is distinct from
-     (old.id, old.email, old.elo, old.wins, old.losses, old.role, old.activo, old.created_at) then
+     (old.id, old.email, old.account_holder_type, old.guardian_name, old.elo, old.wins, old.losses, old.role, old.activo, old.created_at) then
     raise exception 'No puedes modificar campos protegidos del perfil' using errcode = '42501';
+  end if;
+  if new.account_holder_type = 'guardian' and (new.discoverable or new.public_profile) then
+    raise exception 'Las cuentas de menores administradas por tutor no pueden publicarse' using errcode = '42501';
   end if;
   new.updated_at := now();
   return new;
@@ -571,6 +594,9 @@ returns public.open_match_players language plpgsql security definer set search_p
 declare v_match public.open_matches; v_result public.open_match_players; v_user uuid := auth.uid();
 begin
   if v_user is null then raise exception 'Autenticación requerida' using errcode = '28000'; end if;
+  if exists (select 1 from public.profiles where id = v_user and account_holder_type = 'guardian') then
+    raise exception 'Open Match no está disponible para cuentas de menores' using errcode = '42501';
+  end if;
   select * into v_match from public.open_matches where id = p_open_match_id for update;
   if not found or v_match.status <> 'open' or v_match.spots_libres <= 0 or v_match.fecha < public.local_today() then
     raise exception 'Open Match no disponible' using errcode = 'P0002';
@@ -594,6 +620,9 @@ create or replace function public.create_open_match(
 declare v_user uuid := auth.uid(); v_result public.open_matches;
 begin
   if v_user is null then raise exception 'Autenticación requerida' using errcode = '28000'; end if;
+  if exists (select 1 from public.profiles where id = v_user and account_holder_type = 'guardian') then
+    raise exception 'Open Match no está disponible para cuentas de menores' using errcode = '42501';
+  end if;
   if p_fecha < public.local_today() or p_fecha > public.local_today() + 90 then raise exception 'Fecha inválida' using errcode = '22007'; end if;
   if p_nivel_min < 1 or p_nivel_max > 7 or p_nivel_min > p_nivel_max then raise exception 'Nivel inválido' using errcode = '22023'; end if;
   if p_spots_total not between 1 and 3 or p_costo_pp < 0 then raise exception 'Datos inválidos' using errcode = '22023'; end if;
@@ -615,6 +644,7 @@ language sql stable security definer set search_path = '' as $$
   select p.id, p.nombre, p.avatar_url, p.nivel, p.modo, p.zona, p.elo, p.wins, p.losses
   from public.profiles p
   where p.activo and p.discoverable and p.role = 'player' and p.id <> auth.uid()
+    and exists (select 1 from public.profiles me where me.id = auth.uid() and me.account_holder_type = 'self')
     and p.nivel between greatest(1.0, p_nivel - 1.0) and least(7.0, p_nivel + 1.0)
     and (p_zona is null or p.zona = p_zona)
     and (p_modo = 'Ambos' or p.modo in (p_modo, 'Ambos'))
@@ -628,6 +658,9 @@ returns public.partner_invitations language plpgsql security definer set search_
 declare v_user uuid := auth.uid(); v_result public.partner_invitations;
 begin
   if v_user is null or p_recipient_id = v_user then raise exception 'Destinatario inválido' using errcode = '22023'; end if;
+  if not exists (select 1 from public.profiles where id = v_user and account_holder_type = 'self') then
+    raise exception 'Invitaciones no disponibles para cuentas de menores' using errcode = '42501';
+  end if;
   if not exists (select 1 from public.profiles where id = p_recipient_id and activo and discoverable) then raise exception 'Jugador no disponible' using errcode = 'P0002'; end if;
   if exists (select 1 from public.user_blocks where (blocker_id = v_user and blocked_id = p_recipient_id) or (blocker_id = p_recipient_id and blocked_id = v_user)) then
     raise exception 'Jugador no disponible' using errcode = '42501';

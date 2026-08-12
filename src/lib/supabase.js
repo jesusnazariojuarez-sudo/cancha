@@ -59,7 +59,10 @@ function validateImage(file, maxBytes) {
   return null
 }
 
-export const signUp = async ({ email, password, nombre, nivel, modo, zona, legalVersions = {} }) => {
+export const signUp = async ({
+  email, password, nombre, nivel, modo, zona,
+  accountHolderType = 'self', guardianName = '', legalVersions = {},
+}) => {
   const unavailable = configurationFailure()
   if (unavailable) return unavailable
   return supabase.auth.signUp({
@@ -68,6 +71,8 @@ export const signUp = async ({ email, password, nombre, nivel, modo, zona, legal
     options: {
       data: {
         nombre: nombre.trim(), nivel: Number(nivel), modo, zona,
+        account_holder_type: accountHolderType,
+        guardian_name: accountHolderType === 'guardian' ? guardianName.trim() : undefined,
         ...legalVersions,
       },
     },

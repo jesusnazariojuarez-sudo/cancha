@@ -31,6 +31,7 @@ export default function Register() {
   const [form, setForm] = useState({
     nombre: '', email: '', password: '', confirmPassword: '',
     nivel: '3.5', modo: 'Ambos', zona: 'Zona Diamante',
+    accountHolderType: 'self', guardianName: '',
   })
   const [consent, setConsent] = useState(false)
   const [error, setError] = useState('')
@@ -67,6 +68,10 @@ export default function Register() {
       setError('Debes leer y aceptar los términos, el aviso de privacidad y las normas de comunidad para crear tu cuenta.')
       return
     }
+    if (form.accountHolderType === 'guardian' && form.guardianName.trim().length < 2) {
+      setError('Ingresa el nombre completo de la madre, padre o tutor que administrará la cuenta.')
+      return
+    }
 
     setLoading(true)
     const { data, error: signUpError } = await signUp({
@@ -76,10 +81,15 @@ export default function Register() {
       nivel: form.nivel,
       modo: form.modo,
       zona: form.zona,
+      accountHolderType: form.accountHolderType,
+      guardianName: form.guardianName,
       legalVersions: {
           terms_accepted_version: TERMS_VERSION,
           privacy_accepted_version: PRIVACY_VERSION,
           community_rules_accepted_version: COMMUNITY_RULES_VERSION,
+          ...(form.accountHolderType === 'guardian'
+            ? { guardian_consent_version: TERMS_VERSION }
+            : {}),
       },
     })
     setLoading(false)
@@ -207,10 +217,49 @@ export default function Register() {
                 </div>
               </div>
 
+              <fieldset style={{ border: '1px solid #D0DCC8', borderRadius: 10, padding: 13 }}>
+                <legend style={{ fontSize: 12, fontWeight: 800, color: '#334C3C', padding: '0 5px' }}>¿Quién administra esta cuenta?</legend>
+                <div style={{ display: 'grid', gap: 9 }}>
+                  {[
+                    ['self', 'La persona jugadora administra su propia cuenta'],
+                    ['guardian', 'La administra la madre, padre o tutor de una persona menor'],
+                  ].map(([value, label]) => (
+                    <label key={value} style={{ display: 'flex', gap: 9, alignItems: 'flex-start', fontSize: 12, color: '#334C3C', lineHeight: 1.5 }}>
+                      <input
+                        type="radio"
+                        name="account-holder-type"
+                        value={value}
+                        checked={form.accountHolderType === value}
+                        onChange={() => set('accountHolderType', value)}
+                        style={{ width: 18, height: 18, marginTop: 1, accentColor: '#00873D', flexShrink: 0 }}
+                      />
+                      {label}
+                    </label>
+                  ))}
+                </div>
+                {form.accountHolderType === 'guardian' && (
+                  <div style={{ marginTop: 12 }}>
+                    <label htmlFor="guardian-name" style={{ fontSize: 12, fontWeight: 700, color: '#334C3C', display: 'block', marginBottom: 5 }}>Nombre completo de la madre, padre o tutor</label>
+                    <input
+                      id="guardian-name"
+                      type="text"
+                      value={form.guardianName}
+                      onChange={(event) => set('guardianName', event.target.value)}
+                      autoComplete="name"
+                      minLength={2}
+                      maxLength={80}
+                      required
+                      style={fieldStyle}
+                    />
+                    <p style={{ fontSize: 11, color: '#4A6741', lineHeight: 1.5, marginTop: 6 }}>La persona adulta conserva las credenciales, autoriza el tratamiento y supervisa las interacciones.</p>
+                  </div>
+                )}
+              </fieldset>
+
               <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start', background: '#F5F7F2', borderRadius: 10, padding: 13, border: '1px solid #D0DCC8' }}>
                 <input id="legal-consent" type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} required aria-required="true" aria-describedby="legal-consent-copy register-submit-feedback" style={{ width: 20, height: 20, marginTop: 2, accentColor: '#00873D', flexShrink: 0 }} />
                 <label id="legal-consent-copy" htmlFor="legal-consent" style={{ fontSize: 12, color: '#334C3C', lineHeight: 1.65 }}>
-                  He leído y acepto los <Link to="/terminos" target="_blank" rel="noreferrer" style={{ color: '#006F32', fontWeight: 800, textDecoration: 'underline' }}>Términos v{TERMS_VERSION}</Link>, el <Link to="/privacidad" target="_blank" rel="noreferrer" style={{ color: '#006F32', fontWeight: 800, textDecoration: 'underline' }}>Aviso de privacidad v{PRIVACY_VERSION}</Link> y las <Link to="/normas-comunidad" target="_blank" rel="noreferrer" style={{ color: '#006F32', fontWeight: 800, textDecoration: 'underline' }}>Normas de comunidad v{COMMUNITY_RULES_VERSION}</Link>, vigentes desde el {LEGAL_UPDATED_LABEL}.
+                  He leído y acepto los <Link to="/terminos" target="_blank" rel="noreferrer" style={{ color: '#006F32', fontWeight: 800, textDecoration: 'underline' }}>Términos v{TERMS_VERSION}</Link>, el <Link to="/privacidad" target="_blank" rel="noreferrer" style={{ color: '#006F32', fontWeight: 800, textDecoration: 'underline' }}>Aviso de privacidad v{PRIVACY_VERSION}</Link> y las <Link to="/normas-comunidad" target="_blank" rel="noreferrer" style={{ color: '#006F32', fontWeight: 800, textDecoration: 'underline' }}>Normas de comunidad v{COMMUNITY_RULES_VERSION}</Link>, vigentes desde el {LEGAL_UPDATED_LABEL}.{form.accountHolderType === 'guardian' ? ' Declaro ser madre, padre o tutor con facultades para crear y supervisar esta cuenta.' : ''}
                 </label>
               </div>
 
