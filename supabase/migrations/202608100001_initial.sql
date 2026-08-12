@@ -723,6 +723,45 @@ begin
 end;
 $$;
 
+create or replace function public.purge_expired_data()
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare
+  v_invitations integer := 0;
+  v_reports integer := 0;
+  v_audit integer := 0;
+  v_deletions integer := 0;
+begin
+  if auth.role() <> 'service_role' and current_user not in ('postgres', 'supabase_admin') then
+    raise exception 'No autorizado' using errcode = '42501';
+  end if;
+
+  delete from public.partner_invitations
+  where (status = 'pending' and created_at < now() - interval '180 days')
+     or (status in ('accepted', 'declined', 'cancelled') and coalesce(responded_at, created_at) < now() - interval '90 days');
+  get diagnostics v_invitations = row_count;
+
+  delete from public.content_reports
+  where status in ('resolved', 'dismissed')
+    and coalesce(resolved_at, created_at) < now() - interval '24 months';
+  get diagnostics v_reports = row_count;
+
+  delete from public.audit_events where created_at < now() - interval '12 months';
+  get diagnostics v_audit = row_count;
+
+  delete from public.account_deletion_requests
+  where status in ('completed', 'rejected')
+    and coalesce(completed_at, requested_at) < now() - interval '24 months';
+  get diagnostics v_deletions = row_count;
+
+  return jsonb_build_object(
+    'invitations', v_invitations,
+    'reports', v_reports,
+    'audit_events', v_audit,
+    'deletion_requests', v_deletions
+  );
+end;
+$$;
+
 alter table public.profiles enable row level security;
 alter table public.clubs enable row level security;
 alter table public.canchas enable row level security;
@@ -823,5 +862,6 @@ grant execute on function public.create_reservation(uuid,date,time,time,uuid), p
   public.get_pending_partner_invitations(), public.get_club_stats(), public.record_legal_acceptance(text,text),
   public.get_cancha_availability(uuid,date), public.local_today(), public.local_now() to authenticated;
 grant execute on function public.mark_reservation_paid(uuid,text,text) to service_role;
+grant execute on function public.purge_expired_data() to service_role;
 
 commit;
