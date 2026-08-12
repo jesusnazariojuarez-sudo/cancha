@@ -543,11 +543,11 @@ begin
   new.elo_change_p2 := -v_delta;
   new.verificado := true;
   new.verified_at := now();
-  update public.profiles set elo = greatest(800, elo + v_delta),
+  update public.profiles set elo = least(4000, greatest(800, elo + v_delta)),
     wins = wins + case when new.winner_id = new.player1_id then 1 else 0 end,
     losses = losses + case when new.winner_id <> new.player1_id then 1 else 0 end,
     updated_at = now() where id = new.player1_id;
-  update public.profiles set elo = greatest(800, elo - v_delta),
+  update public.profiles set elo = least(4000, greatest(800, elo - v_delta)),
     wins = wins + case when new.winner_id = new.player2_id then 1 else 0 end,
     losses = losses + case when new.winner_id <> new.player2_id then 1 else 0 end,
     updated_at = now() where id = new.player2_id;
@@ -566,7 +566,8 @@ begin
   if not found then raise exception 'Partido no encontrado' using errcode = 'P0002'; end if;
   if v_user <> v_row.player2_id then raise exception 'Sólo el rival puede confirmar' using errcode = '42501'; end if;
   if v_row.status <> 'pending' then return v_row; end if;
-  update public.matches set status = case when p_accept then 'confirmed' else 'cancelled' end where id = p_match_id returning * into v_row;
+  update public.matches set status = (case when p_accept then 'confirmed' else 'cancelled' end)::public.match_status
+    where id = p_match_id returning * into v_row;
   insert into public.audit_events(actor_id, action, entity_type, entity_id)
   values (v_user, case when p_accept then 'match.confirmed' else 'match.disputed' end, 'match', p_match_id);
   return v_row;
@@ -608,7 +609,8 @@ begin
   on conflict do nothing returning * into v_result;
   if v_result.open_match_id is null then select * into v_result from public.open_match_players where open_match_id = v_match.id and player_id = v_user; return v_result; end if;
   update public.open_matches set spots_libres = spots_libres - 1,
-    status = case when spots_libres - 1 = 0 then 'full' else 'open' end where id = v_match.id;
+    status = (case when spots_libres - 1 = 0 then 'full' else 'open' end)::public.open_match_status
+  where id = v_match.id;
   return v_result;
 end;
 $$;
@@ -771,10 +773,6 @@ create policy reports_read on public.content_reports for select to authenticated
 create policy reports_insert on public.content_reports for insert to authenticated with check (reporter_id = auth.uid() and status = 'open' and reviewed_by is null);
 create policy reports_update_admin on public.content_reports for update to authenticated using (public.is_superadmin()) with check (public.is_superadmin());
 create policy audit_read_admin on public.audit_events for select to authenticated using (public.is_superadmin());
-
-create view public.public_profiles with (security_barrier = true) as
-select id, nombre, avatar_url, nivel, modo, zona, elo, wins, losses
-from public.profiles where activo and discoverable;
 
 create view public.ranking_competitivo with (security_barrier = true) as
 select p.id, p.nombre, p.avatar_url, p.nivel, p.elo, p.zona, p.wins, p.losses,
