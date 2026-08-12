@@ -21,7 +21,7 @@ const NIVEL_DESC = {
 
 const fieldStyle = {
   width: '100%', padding: '10px 13px', borderRadius: 9,
-  border: '1.5px solid #A9BBA4', fontSize: 14, color: '#0A1628',
+  border: '1.5px solid #A9BBA4', fontSize: 14, color: '#0D3221',
   background: '#fff',
 }
 
@@ -39,7 +39,7 @@ export default function Register() {
   const set = (key, value) => setForm((current) => ({ ...current, [key]: value }))
 
   useEffect(() => {
-    document.title = 'Crear cuenta · Cancha'
+    document.title = 'Crear cuenta · Acancha'
   }, [])
 
   const validateStep1 = () => {
@@ -115,11 +115,11 @@ export default function Register() {
   }
 
   return (
-    <main id="contenido-principal" style={{ minHeight: '100vh', background: 'linear-gradient(155deg,#071220,#0A1628)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '32px 24px' }}>
+    <main id="contenido-principal" style={{ minHeight: '100vh', background: 'linear-gradient(155deg,#071220,#0D3221)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '32px 24px' }}>
       <div style={{ width: '100%', maxWidth: 480 }}>
         <div style={{ textAlign: 'center', marginBottom: 24 }}>
-          <Link to="/" aria-label="Cancha, volver al inicio" style={{ display: 'inline-block', fontSize: 24, fontWeight: 800, color: '#fff', minHeight: 44, padding: '4px 8px' }}>
-            Cancha<span style={{ color: '#7DCB5A' }}>.</span>
+          <Link to="/" aria-label="Acancha, volver al inicio" style={{ display: 'inline-block', fontSize: 24, fontWeight: 800, color: '#fff', minHeight: 44, padding: '4px 8px' }}>
+            <span style={{ letterSpacing: '.16em' }}>ACANCHA</span>
           </Link>
           <p style={{ color: 'rgba(255,255,255,.72)', fontSize: 13, marginTop: 5 }}>Crea tu perfil de jugador</p>
         </div>
@@ -140,7 +140,7 @@ export default function Register() {
         <section aria-labelledby="register-title" style={{ background: '#fff', borderRadius: 20, padding: 'clamp(24px,6vw,30px)', boxShadow: '0 24px 64px rgba(0,0,0,.25)' }}>
           {step === 1 ? (
             <form onSubmit={handleNext} noValidate style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-              <h1 id="register-title" style={{ fontSize: 20, fontWeight: 800, color: '#0A1628', marginBottom: 4 }}>Tus datos</h1>
+              <h1 id="register-title" style={{ fontSize: 20, fontWeight: 800, color: '#0D3221', marginBottom: 4 }}>Tus datos</h1>
               {[
                 ['nombre', 'Nombre completo', 'text', 'Tu nombre', 'name'],
                 ['email', 'Correo electrónico', 'email', 'tu@correo.com', 'email'],
@@ -175,7 +175,7 @@ export default function Register() {
           ) : (
             <form onSubmit={handleSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
               <div>
-                <h1 id="register-title" style={{ fontSize: 20, fontWeight: 800, color: '#0A1628', marginBottom: 4 }}>Tu perfil de juego</h1>
+                <h1 id="register-title" style={{ fontSize: 20, fontWeight: 800, color: '#0D3221', marginBottom: 4 }}>Tu perfil de juego</h1>
                 <p style={{ fontSize: 13, color: '#4A6741' }}>Esta información ayuda a mostrar opciones compatibles.</p>
               </div>
 
@@ -199,7 +199,7 @@ export default function Register() {
                   {[['Competitivo', '🏆'], ['Recreativo', '🎉'], ['Ambos', '⚡']].map(([mode, icon]) => {
                     const selected = form.modo === mode
                     return (
-                      <button key={mode} type="button" aria-pressed={selected} onClick={() => set('modo', mode)} style={{ flex: 1, minHeight: 46, padding: '10px 6px', borderRadius: 9, fontSize: 12, fontWeight: 800, background: selected ? '#0A1628' : '#F5F7F2', color: selected ? '#fff' : '#334C3C', border: selected ? '2px solid #0A1628' : '1px solid #A9BBA4' }}><span aria-hidden="true">{icon}</span> {mode}</button>
+                      <button key={mode} type="button" aria-pressed={selected} onClick={() => set('modo', mode)} style={{ flex: 1, minHeight: 46, padding: '10px 6px', borderRadius: 9, fontSize: 12, fontWeight: 800, background: selected ? '#0D3221' : '#F5F7F2', color: selected ? '#fff' : '#334C3C', border: selected ? '2px solid #0D3221' : '1px solid #A9BBA4' }}><span aria-hidden="true">{icon}</span> {mode}</button>
                     )
                   })}
                 </div>

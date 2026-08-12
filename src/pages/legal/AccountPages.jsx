@@ -41,7 +41,7 @@ export function PasswordRecovery() {
 
     setLoading(true)
     const redirectTo = Capacitor.isNativePlatform()
-      ? 'canchapadel://auth/actualizar-contrasena'
+      ? 'acancha://auth/actualizar-contrasena'
       : `${window.location.origin}/actualizar-contrasena`
     const { error: resetError } = await supabase.auth.resetPasswordForEmail(normalizedEmail, {
       redirectTo,
@@ -208,7 +208,7 @@ export function DeleteAccount() {
   }
 
   return (
-    <LegalLayout title="Eliminar cuenta" intro="Puedes eliminar tu cuenta y retirar tus datos del uso activo de Cancha.">
+    <LegalLayout title="Eliminar cuenta" intro="Puedes eliminar tu cuenta y retirar tus datos del uso activo de Acancha.">
       {deleted ? (
         <div role="status" className="legal-note">
           <h2 style={{ marginTop: 0 }}>Eliminación confirmada</h2>

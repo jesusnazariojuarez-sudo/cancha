@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>es_MX</string>
 	<key>CFBundleDisplayName</key>
-        <string>Cancha</string>
+        <string>Acancha</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -32,7 +32,7 @@
 			<string>mx.canchapadel.app</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>canchapadel</string>
+				<string>acancha</string>
 			</array>
 		</dict>
 	</array>

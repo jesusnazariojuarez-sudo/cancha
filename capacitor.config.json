@@ -1,30 +1,30 @@
 {
   "appId": "mx.canchapadel.app",
-  "appName": "Cancha",
+  "appName": "Acancha",
   "webDir": "dist",
-  "backgroundColor": "#0A1628",
+  "backgroundColor": "#0D3221",
   "server": {
     "androidScheme": "https"
   },
   "ios": {
-    "backgroundColor": "#0A1628",
+    "backgroundColor": "#0D3221",
     "contentInset": "automatic",
     "preferredContentMode": "mobile"
   },
   "android": {
     "allowMixedContent": false,
-    "backgroundColor": "#0A1628",
+    "backgroundColor": "#0D3221",
     "captureInput": true
   },
   "plugins": {
     "SplashScreen": {
       "launchShowDuration": 1200,
-      "backgroundColor": "#0A1628",
+      "backgroundColor": "#0D3221",
       "showSpinner": false
     },
     "StatusBar": {
       "overlaysWebView": false,
-      "backgroundColor": "#0A1628"
+      "backgroundColor": "#0D3221"
     }
   }
 }

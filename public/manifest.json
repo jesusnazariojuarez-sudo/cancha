@@ -1,6 +1,6 @@
 {
-  "name": "Cancha — Pádel Acapulco",
-  "short_name": "Cancha",
+  "name": "Acancha — Pádel Acapulco",
+  "short_name": "Acancha",
   "description": "Partner match, reserva de canchas, ranking ELO y torneos de pádel en Acapulco",
   "id": "/",
   "start_url": "/?source=pwa",
@@ -8,7 +8,7 @@
   "display": "standalone",
   "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
   "orientation": "portrait",
-  "background_color": "#0A1628",
+  "background_color": "#0D3221",
   "theme_color": "#00873D",
   "lang": "es-MX",
   "categories": ["sports", "lifestyle"],

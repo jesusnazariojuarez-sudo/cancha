@@ -42,9 +42,9 @@ function AdminGuard({ children, role }) {
 
 function Loader() {
   return (
-    <div role="status" aria-live="polite" aria-label="Cargando Cancha" style={{ minHeight: '100vh', background: '#0A1628', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 16 }}>
+    <div role="status" aria-live="polite" aria-label="Cargando Acancha" style={{ minHeight: '100vh', background: '#0D3221', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 16 }}>
       <div aria-hidden="true" style={{ width: 44, height: 44, border: '3px solid rgba(0,135,61,.2)', borderTopColor: '#7DCB5A', borderRadius: '50%', animation: 'spin 1s linear infinite' }} />
-      <div style={{ fontSize: 18, fontWeight: 800, color: '#fff' }}>Cancha<span style={{ color: '#5DB827' }}>.</span></div>
+      <div style={{ fontSize: 18, fontWeight: 800, color: '#fff', letterSpacing: '.16em' }}>ACANCHA</div>
     </div>
   )
 }
@@ -52,15 +52,15 @@ function Loader() {
 // ── PWA Install Banner ───────────────────────────────────────
 function InstallBanner({ onInstall, onDismiss }) {
   return (
-    <aside role="region" aria-label="Instalar Cancha" style={{
+    <aside role="region" aria-label="Instalar Acancha" style={{
       position: 'fixed', bottom: 20, left: 16, right: 16, zIndex: 999,
-      background: '#0A1628', borderRadius: 16, padding: '16px 18px',
+      background: '#0D3221', borderRadius: 16, padding: '16px 18px',
       boxShadow: '0 8px 32px rgba(0,0,0,.35)', display: 'flex',
       alignItems: 'center', gap: 14, border: '1px solid rgba(0,135,61,.3)',
     }}>
-      <div aria-hidden="true" style={{ width: 44, height: 44, borderRadius: 12, background: '#00873D', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22, fontWeight: 800, color: '#fff', flexShrink: 0 }}>C</div>
+      <div aria-hidden="true" style={{ width: 44, height: 44, borderRadius: 12, background: '#00873D', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22, fontWeight: 800, color: '#fff', flexShrink: 0 }}>A</div>
       <div style={{ flex: 1 }}>
-        <div style={{ fontSize: 14, fontWeight: 700, color: '#fff', marginBottom: 2 }}>Instalar Cancha</div>
+        <div style={{ fontSize: 14, fontWeight: 700, color: '#fff', marginBottom: 2 }}>Instalar Acancha</div>
         <div style={{ fontSize: 12, color: 'rgba(255,255,255,.55)' }}>Añadir a la pantalla de inicio</div>
       </div>
       <button onClick={onInstall} style={{ minHeight: 44, padding: '8px 16px', borderRadius: 8, background: '#00873D', color: '#fff', fontSize: 13, fontWeight: 700, flexShrink: 0 }}>

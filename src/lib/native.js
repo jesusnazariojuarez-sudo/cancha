@@ -12,7 +12,7 @@ export async function initializeNativeBridge() {
 
   await StatusBar.setStyle({ style: Style.Dark })
   if (Capacitor.getPlatform() === 'android') {
-    await StatusBar.setBackgroundColor({ color: '#0A1628' })
+    await StatusBar.setBackgroundColor({ color: '#0D3221' })
   }
 
   await NativeApp.addListener('appUrlOpen', ({ url }) => {

@@ -4,7 +4,7 @@ import { signIn } from '../lib/supabase.js'
 
 const fieldStyle = {
   width: '100%', padding: '11px 13px', borderRadius: 9,
-  border: '1.5px solid #A9BBA4', fontSize: 14, color: '#0A1628',
+  border: '1.5px solid #A9BBA4', fontSize: 14, color: '#0D3221',
   background: '#fff',
 }
 
@@ -17,7 +17,7 @@ export default function Login() {
   const [loading, setLoading] = useState(false)
 
   useEffect(() => {
-    document.title = 'Iniciar sesión · Cancha'
+    document.title = 'Iniciar sesión · Acancha'
   }, [])
 
   const requestedReturnTo = searchParams.get('returnTo')
@@ -48,17 +48,17 @@ export default function Login() {
   }
 
   return (
-    <main id="contenido-principal" style={{ minHeight: '100vh', background: 'linear-gradient(155deg,#071220,#0A1628)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24 }}>
+    <main id="contenido-principal" style={{ minHeight: '100vh', background: 'linear-gradient(155deg,#071220,#0D3221)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24 }}>
       <div style={{ width: '100%', maxWidth: 390 }}>
         <div style={{ textAlign: 'center', marginBottom: 28 }}>
-          <Link to="/" aria-label="Cancha, volver al inicio" style={{ display: 'inline-block', fontSize: 24, fontWeight: 800, color: '#fff', minHeight: 44, padding: '4px 8px' }}>
-            Cancha<span style={{ color: '#7DCB5A' }}>.</span>
+          <Link to="/" aria-label="Acancha, volver al inicio" style={{ display: 'inline-block', fontSize: 24, fontWeight: 800, color: '#fff', minHeight: 44, padding: '4px 8px' }}>
+            <span style={{ letterSpacing: '.16em' }}>ACANCHA</span>
           </Link>
           <p style={{ color: 'rgba(255,255,255,.72)', fontSize: 13, marginTop: 5 }}>Bienvenido de regreso</p>
         </div>
 
         <section aria-labelledby="login-title" style={{ background: '#fff', borderRadius: 20, padding: '32px 28px', boxShadow: '0 24px 64px rgba(0,0,0,.25)' }}>
-          <h1 id="login-title" style={{ fontSize: 20, fontWeight: 800, color: '#0A1628', marginBottom: 20 }}>Entrar a tu cuenta</h1>
+          <h1 id="login-title" style={{ fontSize: 20, fontWeight: 800, color: '#0D3221', marginBottom: 20 }}>Entrar a tu cuenta</h1>
 
           {location.state?.message && (
             <div role="status" style={{ background: '#EEF8ED', border: '1px solid #A9D5A5', borderRadius: 8, padding: '10px 14px', fontSize: 13, color: '#245F2B', marginBottom: 14 }}>

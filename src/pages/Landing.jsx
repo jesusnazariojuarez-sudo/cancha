@@ -14,14 +14,14 @@ const FEATURES = [
 
 export default function Landing() {
   useEffect(() => {
-    document.title = 'Cancha · Pádel Acapulco'
+    document.title = 'Acancha · Pádel Acapulco'
   }, [])
 
   return (
     <div style={{ background: '#fff', overflowX: 'hidden' }}>
       <Navbar />
       <main id="contenido-principal">
-        <section aria-labelledby="hero-title" style={{ minHeight: '100vh', background: 'linear-gradient(155deg,#071220 0%,#0A1628 50%,#0D2210 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '96px 20px 72px', position: 'relative', overflow: 'hidden' }}>
+        <section aria-labelledby="hero-title" style={{ minHeight: '100vh', background: 'linear-gradient(155deg,#071220 0%,#0D3221 50%,#0D2210 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '96px 20px 72px', position: 'relative', overflow: 'hidden' }}>
           <div aria-hidden="true" style={{ position: 'absolute', top: '12%', right: '-6%', width: 380, height: 380, borderRadius: '50%', background: 'rgba(0,135,61,.08)' }} />
           <div style={{ textAlign: 'center', maxWidth: 720, position: 'relative', zIndex: 1 }}>
             <div className="fade" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(0,135,61,.18)', border: '1px solid rgba(125,203,90,.45)', borderRadius: 99, padding: '6px 16px', marginBottom: 22 }}>
@@ -48,14 +48,14 @@ export default function Landing() {
           <div style={{ maxWidth: 1000, margin: '0 auto' }}>
             <div style={{ textAlign: 'center', marginBottom: 48 }}>
               <span style={{ fontSize: 12, fontWeight: 800, letterSpacing: 2, color: '#006F32', textTransform: 'uppercase' }}>Todo en una cuenta</span>
-              <h2 id="features-title" style={{ fontFamily: 'var(--font-d)', fontSize: 'clamp(28px,4vw,42px)', marginTop: 8, color: '#0A1628' }}>Tu pádel, más fácil de organizar</h2>
+              <h2 id="features-title" style={{ fontFamily: 'var(--font-d)', fontSize: 'clamp(28px,4vw,42px)', marginTop: 8, color: '#0D3221' }}>Tu pádel, más fácil de organizar</h2>
               <p style={{ color: '#4A6741', maxWidth: 620, margin: '12px auto 0', lineHeight: 1.7 }}>Elige la función que necesitas sin perder de vista quién organiza, dónde se juega y qué condiciones aplican.</p>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))', gap: 16 }}>
               {FEATURES.map(([icon, title, description, color]) => (
                 <article key={title} style={{ background: '#fff', borderRadius: 14, padding: 22, boxShadow: '0 2px 10px rgba(10,22,40,.05)', border: '1px solid #E1E8DC' }}>
                   <div aria-hidden="true" style={{ width: 42, height: 42, borderRadius: 10, background: color, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 19, marginBottom: 13 }}>{icon}</div>
-                  <h3 style={{ fontSize: 15, fontWeight: 800, color: '#0A1628', marginBottom: 6 }}>{title}</h3>
+                  <h3 style={{ fontSize: 15, fontWeight: 800, color: '#0D3221', marginBottom: 6 }}>{title}</h3>
                   <p style={{ fontSize: 13, color: '#4A6741', lineHeight: 1.6 }}>{description}</p>
                 </article>
               ))}
@@ -63,7 +63,7 @@ export default function Landing() {
           </div>
         </section>
 
-        <section aria-labelledby="trust-title" style={{ padding: '76px 20px', background: '#0A1628', color: '#fff' }}>
+        <section aria-labelledby="trust-title" style={{ padding: '76px 20px', background: '#0D3221', color: '#fff' }}>
           <div style={{ maxWidth: 960, margin: '0 auto' }}>
             <div style={{ maxWidth: 650, marginBottom: 34 }}>
               <span style={{ color: '#A5E37F', fontSize: 12, fontWeight: 800, letterSpacing: 2, textTransform: 'uppercase' }}>Confianza y claridad</span>
@@ -85,7 +85,7 @@ export default function Landing() {
           </div>
         </section>
 
-        <section aria-labelledby="cta-title" style={{ padding: '72px 20px', background: 'linear-gradient(135deg,#006F32,#0A1628)' }}>
+        <section aria-labelledby="cta-title" style={{ padding: '72px 20px', background: 'linear-gradient(135deg,#006F32,#0D3221)' }}>
           <div style={{ textAlign: 'center', maxWidth: 560, margin: '0 auto' }}>
             <h2 id="cta-title" style={{ fontFamily: 'var(--font-d)', fontSize: 'clamp(28px,5vw,44px)', color: '#fff', marginBottom: 14 }}>Tu siguiente partido empieza aquí.</h2>
             <p style={{ fontSize: 16, color: 'rgba(255,255,255,.8)', marginBottom: 28, lineHeight: 1.7 }}>Crea tu perfil y elige cómo te gusta jugar.</p>
