@@ -63,7 +63,13 @@ export default function Navbar({ transparent = false }) {
     <nav aria-label="Navegación principal" style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100, background: transparent ? 'rgba(6,25,16,.9)' : 'rgba(13,50,33,.98)', backdropFilter: 'blur(12px)', borderBottom: '1px solid rgba(255,255,255,.1)', padding: '0 20px' }}>
       <div style={{ maxWidth: 1100, margin: '0 auto', minHeight: 58, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <Link to={home} aria-label="Acancha, ir al inicio" style={{ display: 'flex', alignItems: 'center', gap: 8, minHeight: 44 }}>
-          <span aria-hidden="true" style={{ width: 30, height: 30, borderRadius: 9, background: '#00873D', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 15, fontWeight: 800, color: '#fff' }}>A</span>
+          <span aria-hidden="true" style={{ width: 30, height: 30, borderRadius: 9, background: '#00873D', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+            <svg width="19" height="19" viewBox="0 0 64 64" fill="none" stroke="#fff" strokeWidth="4.5" strokeLinejoin="round" strokeLinecap="round">
+              <path d="M32 11 L53 53 H11 Z" />
+              <path d="M18 41 H46" />
+              <path d="M32 11 V53" />
+            </svg>
+          </span>
           <span style={{ fontSize: 17, fontWeight: 800, color: '#fff', letterSpacing: '.14em' }}>ACANCHA</span>
         </Link>
 
