@@ -1,6 +1,6 @@
 const DEFAULT_ORIGINS = [
-  'https://canchapadel.mx',
-  'https://www.canchapadel.mx',
+  'https://acanchaapp.site',
+  'https://www.acanchaapp.site',
   'capacitor://localhost',
   'https://localhost',
 ]

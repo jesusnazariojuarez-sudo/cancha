@@ -4,4 +4,4 @@ Disallow: /admin
 Disallow: /dashboard
 Disallow: /perfil
 
-Sitemap: https://canchapadel.mx/sitemap.xml
+Sitemap: https://acanchaapp.site/sitemap.xml
