@@ -21,7 +21,7 @@ export default function Landing() {
     <div style={{ background: '#fff', overflowX: 'hidden' }}>
       <Navbar />
       <main id="contenido-principal">
-        <section aria-labelledby="hero-title" style={{ minHeight: '100vh', background: 'linear-gradient(155deg,#071220 0%,#0D3221 50%,#0D2210 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '96px 20px 72px', position: 'relative', overflow: 'hidden' }}>
+        <section aria-labelledby="hero-title" style={{ minHeight: '100vh', background: 'linear-gradient(155deg,#061910 0%,#0D3221 50%,#0D2210 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '96px 20px 72px', position: 'relative', overflow: 'hidden' }}>
           <div aria-hidden="true" style={{ position: 'absolute', top: '12%', right: '-6%', width: 380, height: 380, borderRadius: '50%', background: 'rgba(0,135,61,.08)' }} />
           <div style={{ textAlign: 'center', maxWidth: 720, position: 'relative', zIndex: 1 }}>
             <div className="fade" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(0,135,61,.18)', border: '1px solid rgba(125,203,90,.45)', borderRadius: 99, padding: '6px 16px', marginBottom: 22 }}>

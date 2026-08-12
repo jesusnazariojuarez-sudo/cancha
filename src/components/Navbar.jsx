@@ -60,7 +60,7 @@ export default function Navbar({ transparent = false }) {
   )
 
   return (
-    <nav aria-label="Navegación principal" style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100, background: transparent ? 'rgba(7,18,32,.9)' : 'rgba(10,22,40,.98)', backdropFilter: 'blur(12px)', borderBottom: '1px solid rgba(255,255,255,.1)', padding: '0 20px' }}>
+    <nav aria-label="Navegación principal" style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100, background: transparent ? 'rgba(6,25,16,.9)' : 'rgba(13,50,33,.98)', backdropFilter: 'blur(12px)', borderBottom: '1px solid rgba(255,255,255,.1)', padding: '0 20px' }}>
       <div style={{ maxWidth: 1100, margin: '0 auto', minHeight: 58, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <Link to={home} aria-label="Acancha, ir al inicio" style={{ display: 'flex', alignItems: 'center', gap: 8, minHeight: 44 }}>
           <span aria-hidden="true" style={{ width: 30, height: 30, borderRadius: 9, background: '#00873D', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 15, fontWeight: 800, color: '#fff' }}>A</span>
@@ -106,7 +106,7 @@ export default function Navbar({ transparent = false }) {
       </div>
 
       {open && (
-        <div id="menu-movil" style={{ background: 'rgba(10,22,40,.99)', padding: '8px 20px 20px', borderTop: '1px solid rgba(255,255,255,.08)' }}>
+        <div id="menu-movil" style={{ background: 'rgba(13,50,33,.99)', padding: '8px 20px 20px', borderTop: '1px solid rgba(255,255,255,.08)' }}>
           {user ? (
             <>
               {NAV.map(([to, label]) => <NavLink key={to} to={to} mobile>{label}</NavLink>)}

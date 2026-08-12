@@ -115,7 +115,7 @@ export default function Register() {
   }
 
   return (
-    <main id="contenido-principal" style={{ minHeight: '100vh', background: 'linear-gradient(155deg,#071220,#0D3221)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '32px 24px' }}>
+    <main id="contenido-principal" style={{ minHeight: '100vh', background: 'linear-gradient(155deg,#061910,#0D3221)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '32px 24px' }}>
       <div style={{ width: '100%', maxWidth: 480 }}>
         <div style={{ textAlign: 'center', marginBottom: 24 }}>
           <Link to="/" aria-label="Acancha, volver al inicio" style={{ display: 'inline-block', fontSize: 24, fontWeight: 800, color: '#fff', minHeight: 44, padding: '4px 8px' }}>

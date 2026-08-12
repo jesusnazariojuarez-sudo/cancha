@@ -48,7 +48,7 @@ export default function Login() {
   }
 
   return (
-    <main id="contenido-principal" style={{ minHeight: '100vh', background: 'linear-gradient(155deg,#071220,#0D3221)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24 }}>
+    <main id="contenido-principal" style={{ minHeight: '100vh', background: 'linear-gradient(155deg,#061910,#0D3221)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24 }}>
       <div style={{ width: '100%', maxWidth: 390 }}>
         <div style={{ textAlign: 'center', marginBottom: 28 }}>
           <Link to="/" aria-label="Acancha, volver al inicio" style={{ display: 'inline-block', fontSize: 24, fontWeight: 800, color: '#fff', minHeight: 44, padding: '4px 8px' }}>

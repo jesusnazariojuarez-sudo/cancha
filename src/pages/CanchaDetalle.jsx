@@ -122,7 +122,7 @@ export default function CanchaDetalle() {
       <Navbar />
       <main style={{ maxWidth: 980, margin: '0 auto', padding: '82px 20px 52px' }}>
         <button onClick={() => navigate('/canchas')} style={{ minHeight: 44, background: 'none', color: '#006F32', fontSize: 13, fontWeight: 800 }}>← Volver a clubes</button>
-        <header style={{ background: club.cover_url ? `linear-gradient(rgba(7,18,32,.56),rgba(7,18,32,.78)),url(${club.cover_url}) center/cover` : 'linear-gradient(135deg,#0D3221,#154D2D)', borderRadius: 18, padding: 'clamp(24px,6vw,42px)', color: '#fff', margin: '8px 0 20px' }}>
+        <header style={{ background: club.cover_url ? `linear-gradient(rgba(6,25,16,.56),rgba(6,25,16,.78)),url(${club.cover_url}) center/cover` : 'linear-gradient(135deg,#0D3221,#154D2D)', borderRadius: 18, padding: 'clamp(24px,6vw,42px)', color: '#fff', margin: '8px 0 20px' }}>
           <p style={{ color: '#A5E37F', fontSize: 12, fontWeight: 800, textTransform: 'uppercase' }}>{club.zona}</p>
           <h1 style={{ fontSize: 'clamp(24px,5vw,38px)', marginTop: 5 }}>{club.nombre}</h1>
           {club.direccion && <p style={{ color: 'rgba(255,255,255,.78)', fontSize: 13, marginTop: 8 }}>{club.direccion}</p>}

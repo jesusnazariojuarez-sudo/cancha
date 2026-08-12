@@ -10,7 +10,7 @@ import {
 
 export function LegalFooter() {
   return (
-    <footer style={{ background: '#071220', color: '#fff', padding: '32px 20px' }}>
+    <footer style={{ background: '#061910', color: '#fff', padding: '32px 20px' }}>
       <div style={{ maxWidth: 980, margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 24, flexWrap: 'wrap' }}>
         <div>
           <Link to="/" aria-label="Ir al inicio de Acancha" style={{ fontSize: 17, fontWeight: 800 }}>
