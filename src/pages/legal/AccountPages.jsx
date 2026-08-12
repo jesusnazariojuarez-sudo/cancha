@@ -4,11 +4,15 @@ import { useAuth } from '../../App.jsx'
 import { supabase } from '../../lib/supabase.js'
 import { Capacitor } from '@capacitor/core'
 import LegalLayout from './LegalLayout.jsx'
-import { SUPPORT_EMAIL } from './legalContent.js'
+import {
+  SUPPORT_EMAIL,
+  SUPPORT_PHONE,
+  SUPPORT_PHONE_LABEL,
+} from './legalContent.js'
 
 const fieldStyle = {
   width: '100%', padding: '12px 13px', borderRadius: 9,
-  border: '1.5px solid #A9BBA4', fontSize: 15, color: '#0A1628',
+  border: '1.5px solid #A9BBA4', fontSize: 15, color: '#0D3221',
   background: '#fff',
 }
 
@@ -212,7 +216,7 @@ export function DeleteAccount() {
       {deleted ? (
         <div role="status" className="legal-note">
           <h2 style={{ marginTop: 0 }}>Eliminación confirmada</h2>
-          <p>El servicio confirmó la eliminación y cerramos tu sesión. Si necesitas conservar comprobantes de operaciones previas, solicita ayuda en <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.</p>
+          <p>El servicio confirmó la eliminación y cerramos tu sesión. Si necesitas conservar comprobantes de operaciones previas, solicita ayuda al <a href={`tel:${SUPPORT_PHONE}`}>{SUPPORT_PHONE_LABEL}</a>{SUPPORT_EMAIL && <> o en <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a></>}.</p>
           <p style={{ marginTop: 12 }}><Link to="/">Volver al inicio</Link></p>
         </div>
       ) : (
@@ -235,7 +239,7 @@ export function DeleteAccount() {
                 <li>Regresa a esta página.</li>
                 <li>Confirma las consecuencias y escribe la palabra solicitada.</li>
               </ol>
-              <p>Si no puedes iniciar sesión, escribe desde el correo asociado a <a href={`mailto:${SUPPORT_EMAIL}?subject=Solicitud%20de%20eliminaci%C3%B3n%20de%20cuenta`}>{SUPPORT_EMAIL}</a>. Te pediremos verificar la titularidad antes de procesar la solicitud.</p>
+              <p>Si no puedes iniciar sesión, comunícate al <a href={`tel:${SUPPORT_PHONE}`}>{SUPPORT_PHONE_LABEL}</a>{SUPPORT_EMAIL && <> o escribe desde el correo asociado a <a href={`mailto:${SUPPORT_EMAIL}?subject=Solicitud%20de%20eliminaci%C3%B3n%20de%20cuenta`}>{SUPPORT_EMAIL}</a></>}. Te pediremos verificar la titularidad antes de procesar la solicitud.</p>
             </div>
           ) : (
             <form onSubmit={handleDelete} noValidate style={{ maxWidth: 560, display: 'flex', flexDirection: 'column', gap: 14, marginTop: 22 }}>

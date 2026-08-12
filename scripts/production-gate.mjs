@@ -1,10 +1,17 @@
 import { access, readFile } from 'node:fs/promises'
 
 const failures = []
-const requiredEnv = ['VITE_SUPABASE_URL', 'VITE_SUPABASE_ANON_KEY', 'VITE_APP_URL', 'VITE_SUPPORT_EMAIL']
+const placeholderPattern = /placeholder|your-project|tu-proyecto|example\.com|tu_clave|tu-dominio|pendiente|domicilio_completo/i
+const requiredEnv = [
+  'VITE_SUPABASE_URL',
+  'VITE_SUPABASE_ANON_KEY',
+  'VITE_APP_URL',
+  'VITE_SUPPORT_EMAIL',
+  'VITE_LEGAL_ADDRESS',
+]
 for (const key of requiredEnv) {
   const value = process.env[key]?.trim()
-  if (!value || /placeholder|your-project|example\.com/i.test(value)) failures.push(`${key}: falta un valor real`)
+  if (!value || placeholderPattern.test(value)) failures.push(`${key}: falta un valor real`)
 }
 if (process.env.VITE_SUPABASE_URL && !process.env.VITE_SUPABASE_URL.startsWith('https://')) failures.push('VITE_SUPABASE_URL: debe usar HTTPS')
 if (process.env.VITE_APP_URL && !process.env.VITE_APP_URL.startsWith('https://')) failures.push('VITE_APP_URL: debe usar HTTPS')
