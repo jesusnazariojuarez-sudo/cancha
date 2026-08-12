@@ -66,6 +66,21 @@ test('brand assets derive from the single Acancha master file', async () => {
   assert.equal(manifest.short_name, 'Acancha')
   const capacitor = await readJson('../capacitor.config.json')
   assert.equal(capacitor.appName, 'Acancha')
+
+  // El símbolo suelto que pinta la interfaz sale del mismo maestro.
+  await stat(new URL('../public/icons/acancha-symbol.png', import.meta.url))
+  assert.match(generator, /acancha-symbol\.png/)
+})
+
+test('the logo is never redrawn by hand in the interface', async () => {
+  // Una copia dibujada a ojo se desvía del maestro: pierde la proporción
+  // trapezoidal de la cancha y afina la red hasta que desaparece a 19 px.
+  // La insignia tiene que pintar el PNG derivado, no trazos escritos en JSX.
+  for (const file of ['../src/components/Navbar.jsx', '../src/App.jsx']) {
+    const source = await readFile(new URL(file, import.meta.url), 'utf8')
+    assert.doesNotMatch(source, /<svg/, `${file} redibuja el logotipo en JSX`)
+    assert.match(source, /src="\/icons\/acancha-symbol\.png"/)
+  }
 })
 
 test('native shells carry the Acancha name and freshly generated icons', async () => {

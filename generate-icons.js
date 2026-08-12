@@ -32,6 +32,7 @@ const ANDROID_SPLASH = {
 const BRAND_DARK = '#0D3221'
 const BRAND_INK = { r: 1, g: 48, b: 30 }
 const WHITE = { r: 255, g: 255, b: 255 }
+const TRANSPARENT = { r: 0, g: 0, b: 0, alpha: 0 }
 
 const sizes = [72, 96, 128, 144, 152, 180, 192, 384, 512, 1024]
 const splashSizes = [
@@ -236,6 +237,12 @@ async function main() {
   for (const size of [192, 512]) {
     await fs.writeFile(path.join(iconDir, `icon-${size}-maskable.png`), await square(symbol, size, 0.48))
   }
+  // Símbolo suelto, blanco sobre transparente, para pintarlo sobre un fondo que
+  // ya pone la interfaz (la insignia del navbar y la del banner de instalación).
+  // Sin él habría que redibujar el símbolo a mano en JSX, y una copia dibujada a
+  // ojo se desvía del maestro: pierde la proporción trapezoidal y afina la red.
+  await fs.writeFile(path.join(iconDir, 'acancha-symbol.png'),
+    await sharp(symbol).resize(256, 256, { fit: 'contain', background: TRANSPARENT }).png().toBuffer())
 
   // ── Splash screens ────────────────────────────────────────────────────────
   for (const [width, height] of splashSizes) {
