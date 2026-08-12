@@ -17,6 +17,7 @@ createdb -h "$schema_test_dir" -p "$schema_test_port" cancha_schema_test
 psql -v ON_ERROR_STOP=1 -h "$schema_test_dir" -p "$schema_test_port" -d cancha_schema_test \
   -f tests/sql/supabase-stubs.sql \
   -f supabase-schema.sql \
-  -f tests/sql/security-smoke.sql
+  -f tests/sql/security-smoke.sql \
+  -f tests/sql/behavior-smoke.sql
 
-echo "Schema SQL and security smoke tests passed."
+echo "Schema SQL, security and behavior smoke tests passed."

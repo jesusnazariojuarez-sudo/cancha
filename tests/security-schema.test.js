@@ -12,9 +12,19 @@ test('all application tables enable RLS', () => {
 
 test('protected profile and verified match controls exist', () => {
   assert.match(schema, /create trigger protect_profile_fields before update on public\.profiles/)
+  assert.match(schema, /new\.account_holder_type, new\.guardian_name/)
   assert.match(schema, /old\.status = 'pending' and new\.status = 'confirmed'/)
   assert.match(schema, /if v_user <> v_row\.player2_id then raise exception/)
   assert.doesNotMatch(schema, /create policy[^;]+profiles[^;]+using \(true\)/i)
+})
+
+test('guardian consent and retention controls are enforced', () => {
+  assert.match(schema, /document_type in \('terms', 'privacy', 'community', 'guardian'\)/)
+  assert.match(schema, /create or replace function public\.purge_expired_data\(\)/)
+  assert.match(schema, /grant execute on function public\.purge_expired_data\(\) to service_role/)
+  assert.match(schema, /Las cuentas de menores administradas por tutor no pueden publicarse/)
+  assert.match(schema, /Open Match no está disponible para cuentas de menores/)
+  assert.match(schema, /Invitaciones no disponibles para cuentas de menores/)
 })
 
 test('reservations use overlap protection and service-only payment marking', () => {

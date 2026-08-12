@@ -50,3 +50,6 @@ jobs:
       - run: psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d cancha_schema_test -f tests/sql/supabase-stubs.sql
       - run: psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d cancha_schema_test -f supabase-schema.sql
       - run: psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d cancha_schema_test -f tests/sql/security-smoke.sql
+      - run: psql -v ON_ERROR_STOP=1 -h localhost -U postgres -d cancha_schema_test -f tests/sql/behavior-smoke.sql
+      - name: La migración inicial y el esquema publicado deben ser idénticos
+        run: diff -u supabase-schema.sql supabase/migrations/202608100001_initial.sql
