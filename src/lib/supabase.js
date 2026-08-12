@@ -175,12 +175,12 @@ export const updateCancha = async (canchaId, updates) => supabase
   .select()
   .single()
 
-export const getAvailability = async (canchaId, fecha) => supabase
-  .from('reservations')
-  .select('hora_inicio, hora_fin, status')
-  .eq('cancha_id', canchaId)
-  .eq('fecha', fecha)
-  .in('status', ['pending', 'confirmed'])
+// RLS oculta las reservas ajenas, así que el calendario no puede leer la tabla
+// directamente: usa un RPC que devuelve sólo los rangos ocupados, sin identidad.
+export const getAvailability = async (canchaId, fecha) => supabase.rpc('get_cancha_availability', {
+  p_cancha_id: canchaId,
+  p_fecha: fecha,
+})
 
 export const createReservation = async ({ canchaId, fecha, horaInicio, horaFin, partnerId = null }) => supabase.rpc(
   'create_reservation',

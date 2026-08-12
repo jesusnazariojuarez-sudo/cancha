@@ -401,6 +401,24 @@ exception when exclusion_violation then
 end;
 $$;
 
+-- Disponibilidad pública de una cancha. RLS impide que un jugador lea las reservas
+-- de otras personas, por lo que el calendario necesita esta vista mínima: sólo
+-- devuelve rangos ocupados, nunca la identidad de quien reservó.
+create or replace function public.get_cancha_availability(p_cancha_id uuid, p_fecha date)
+returns table(hora_inicio time, hora_fin time)
+language sql stable security definer set search_path = '' as $$
+  select r.hora_inicio, r.hora_fin
+  from public.reservations r
+  join public.canchas c on c.id = r.cancha_id and c.activa
+  join public.clubs cl on cl.id = c.club_id and cl.activo and cl.verificado
+  where auth.uid() is not null
+    and r.cancha_id = p_cancha_id
+    and r.fecha = p_fecha
+    and r.status in ('pending', 'confirmed')
+    and p_fecha between public.local_today() and public.local_today() + 180
+  order by r.hora_inicio;
+$$;
+
 create or replace function public.cancel_reservation(p_reservation_id uuid)
 returns public.reservations language plpgsql security definer set search_path = '' as $$
 declare v_row public.reservations; v_user uuid := auth.uid();
@@ -772,7 +790,7 @@ grant execute on function public.create_reservation(uuid,date,time,time,uuid), p
   public.join_tournament(uuid), public.join_open_match(uuid), public.create_open_match(uuid,date,time,numeric,numeric,public.play_mode,integer,integer,uuid),
   public.find_partners(numeric,public.play_mode,text), public.send_partner_invitation(uuid,text), public.respond_partner_invitation(uuid,boolean),
   public.get_pending_partner_invitations(), public.get_club_stats(), public.record_legal_acceptance(text,text),
-  public.local_today(), public.local_now() to authenticated;
+  public.get_cancha_availability(uuid,date), public.local_today(), public.local_now() to authenticated;
 grant execute on function public.mark_reservation_paid(uuid,text,text) to service_role;
 
 commit;
