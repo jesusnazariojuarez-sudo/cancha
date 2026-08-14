@@ -13,7 +13,7 @@
     "test:schema": "bash scripts/test-schema.sh",
     "check": "npm run lint && npm test && npm run build",
     "cap:sync": "npm run build && cap sync",
-    "ios:build": "xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -archivePath build/Cancha.xcarchive archive",
+    "ios:build": "xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination generic/platform=iOS -archivePath build/Acancha.xcarchive archive -allowProvisioningUpdates",
     "android:bundle": "cd android && ./gradlew bundleRelease",
     "release:check": "node --env-file-if-exists=.env.production scripts/production-gate.mjs"
   },

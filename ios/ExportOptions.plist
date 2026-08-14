@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!-- Opciones de exportación del archive para TestFlight y App Store.
+       Se usa con:
+         xcodebuild -exportArchive -archivePath build/Acancha.xcarchive \
+           -exportOptionsPlist ios/ExportOptions.plist \
+           -exportPath build/export -allowProvisioningUpdates
+
+       Es este paso, no el archive, el que obliga a Apple a crear el App ID
+       explícito mx.acancha.app y su perfil de distribución: un perfil comodín
+       no sirve para App Store Connect. -->
+  <key>method</key>
+  <string>app-store-connect</string>
+
+  <key>teamID</key>
+  <string>F858XGHBVL</string>
+
+  <!-- Deja que Xcode pida a Apple el certificado y el perfil que falten, en vez
+       de exigir que existan de antemano. -->
+  <key>signingStyle</key>
+  <string>automatic</string>
+
+  <!-- Los símbolos permiten que los informes de fallo lleguen legibles en vez
+       de como direcciones de memoria. -->
+  <key>uploadSymbols</key>
+  <true/>
+
+  <!-- Sólo genera el .ipa en disco; la subida es un paso aparte y deliberado. -->
+  <key>destination</key>
+  <string>export</string>
+</dict>
+</plist>

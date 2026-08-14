@@ -11,3 +11,4 @@ android/.gradle/
 android/local.properties
 ios/App/DerivedData/
 supabase/.temp/
+build/
