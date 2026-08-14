@@ -4,7 +4,11 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import react from 'eslint-plugin-react'
 
 export default [
-  { ignores: ['dist/**', 'android/**', 'ios/**', 'public/**', 'tmp/**', 'supabase/functions/**'] },
+  // `build/` guarda el archive y el .ipa de iOS, que llevan dentro una copia de
+  // dist/. ESLint plano no lee .gitignore, así que sin esta entrada `npm run
+  // lint` falla con cientos de errores en código generado en cuanto alguien
+  // ejecuta `npm run ios:build`.
+  { ignores: ['dist/**', 'build/**', 'android/**', 'ios/**', 'public/**', 'tmp/**', 'supabase/functions/**'] },
   {
     files: ['**/*.{js,jsx,mjs}'],
     languageOptions: {

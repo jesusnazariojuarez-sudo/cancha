@@ -19,6 +19,14 @@ test('native identifiers are consistent', async () => {
   assert.match(gradle, /namespace = "mx\.acancha\.app"/)
   assert.match(gradle, /versionName "1\.0\.0"/)
 
+  // La versión visible tiene que coincidir en las dos tiendas. iOS se quedó en
+  // 1.0 mientras Android decía 1.0.0, y eso sólo se nota al comparar fichas ya
+  // publicadas, cuando cambiarlo obliga a subir un build nuevo.
+  const pbx = await readFile(new URL('../ios/App/App.xcodeproj/project.pbxproj', import.meta.url), 'utf8')
+  const versiones = [...pbx.matchAll(/MARKETING_VERSION = ([^;]+);/g)].map((m) => m[1])
+  assert.ok(versiones.length > 0, 'el proyecto de Xcode no declara MARKETING_VERSION')
+  for (const v of versiones) assert.equal(v, '1.0.0', 'iOS y Android declaran versiones distintas')
+
   // El identificador tiene que ser el mismo en los tres sitios, o la firma falla
   // con un error que no menciona el bundle ID.
   const plist = await readFile(new URL('../ios/App/App/Info.plist', import.meta.url), 'utf8')
