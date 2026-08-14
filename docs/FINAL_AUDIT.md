@@ -72,7 +72,7 @@ títulos de página, `aria-label`, banner de instalación y encabezados de los p
 El azul marino `#0A1628` se sustituyó por el verde botella `#0D3221` del logotipo en las 86
 apariciones, manteniendo el verde de acción `#00873D` y por tanto las relaciones de contraste
 ya afinadas. El nombre visible pasó a Acancha en la interfaz, el manifest, `strings.xml` y
-`Info.plist`, conservando el identificador `mx.canchapadel.app` para no invalidar los registros
+`Info.plist`, conservando el identificador `mx.acancha.app` para no invalidar los registros
 de tienda.
 
 ### Seguridad
@@ -109,7 +109,7 @@ documento. Actualizados: `README.md`, `architecture.md`, `security.md`, `release
 - **Frontera de confianza**: el navegador y el WebView son no confiables. Precio, cupo,
   solapamiento, ganador, ELO, rol y estado de pago se deciden en la base de datos.
 - **Distribución**: PWA con Workbox (`injectManifest`) y shells Capacitor 8 que empaquetan el
-  mismo `dist/`. Identificador compartido `mx.canchapadel.app`, versión 1.0.0.
+  mismo `dist/`. Identificador compartido `mx.acancha.app`, versión 1.0.0.
 
 ## Validación (resultados reales de esta ejecución)
 

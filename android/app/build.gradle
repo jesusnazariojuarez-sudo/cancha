@@ -3,10 +3,10 @@ apply plugin: 'com.android.application'
 def releaseKeystore = System.getenv('CANCHA_ANDROID_KEYSTORE')
 
 android {
-    namespace = "mx.canchapadel.app"
+    namespace = "mx.acancha.app"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "mx.canchapadel.app"
+        applicationId "mx.acancha.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

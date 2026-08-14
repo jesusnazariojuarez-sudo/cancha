@@ -1,4 +1,4 @@
-package mx.canchapadel.app;
+package mx.acancha.app;
 
 import com.getcapacitor.BridgeActivity;
 

@@ -69,7 +69,7 @@ y se vuelve a ejecutar el comando; no se editan imágenes a mano.
 
 ## Builds nativos
 
-Identificador compartido: `mx.canchapadel.app`. Versión inicial: `1.0.0` (`versionCode`/`build` 1).
+Identificador compartido: `mx.acancha.app`. Versión inicial: `1.0.0` (`versionCode`/`build` 1).
 
 ```bash
 npm run cap:sync

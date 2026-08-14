@@ -29,7 +29,7 @@ Leyenda: ✅ COMPLETE · 🟡 PARTIAL · 🔴 BROKEN · ⚪ UNKNOWN · 🚫 NOT 
 | Seguridad | ✅ | Ver [SECURITY.md](./security.md); CSP, HSTS y headers en `public/.htaccess` | Depende del hosting que los respete |
 | Marca / identidad | ✅ | Logotipo Acancha como fuente única en `resources/acancha-logo-master.png`; iconos, splash, favicon, OG, el símbolo del navbar (`public/icons/acancha-symbol.png`) y los assets de tienda salen de `npm run icons`. Una prueba impide volver a redibujar el logotipo a mano en JSX | Ninguna |
 | PWA | ✅ | Manifest completo con iconos maskable; SW `injectManifest` | Ninguna |
-| Proyectos nativos | ✅ | iOS y Android con `mx.canchapadel.app`, versión 1.0.0, `targetSdk 36`. Icono, splash y nombre visible regenerados con la identidad Acancha | Corregido en esta fase |
+| Proyectos nativos | ✅ | iOS y Android con `mx.acancha.app`, versión 1.0.0, `targetSdk 36`. Icono, splash y nombre visible regenerados con la identidad Acancha | Corregido en esta fase |
 | CI/CD | ✅ | GitHub Actions: lint, test, build, `cap sync`, esquema, comportamiento y verificación de sincronía de migración | Ninguna |
 | Observabilidad / logging | 🟡 | `audit_events` registra acciones críticas; no hay APM ni agregador de logs | Decisión de producto: aceptado para v1 |
 | Documentación | ✅ | Este documento + arquitectura, seguridad, entorno, despliegue, pruebas y auditoría final | Ninguna |

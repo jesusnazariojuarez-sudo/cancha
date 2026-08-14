@@ -3,7 +3,7 @@
 Alcance: dejar `https://acanchaapp.site` en producción y la app iOS en revisión de Apple.
 Google Play queda para después, sin bloquear nada de esto.
 
-Dominio: `acanchaapp.site` · Deep link: `acancha://auth/…` · Bundle ID actual: `mx.canchapadel.app`
+Dominio: `acanchaapp.site` · Deep link: `acancha://auth/…` · Bundle ID actual: `mx.acancha.app`
 
 Marca cada paso al terminarlo. El orden **importa**: Apple rechaza bajo *App Completeness*
 (guideline 2.1) un binario cuyo backend no responde, así que el backend y el dominio van antes
@@ -13,7 +13,7 @@ que cualquier build.
 
 ## Paso 0 — Decisión de 2 minutos que no se puede deshacer
 
-El bundle ID sigue siendo `mx.canchapadel.app`, heredado del nombre anterior. **Una vez que
+El bundle ID sigue siendo `mx.acancha.app`, heredado del nombre anterior. **Una vez que
 crees el registro de la app en App Store Connect, ese identificador es permanente**: no se
 puede cambiar ni reutilizar nunca más.
 
@@ -235,7 +235,9 @@ se lee como app incompleta.
 En tu Mac, con Xcode:
 
 1. Xcode → Settings → Accounts → añade tu Apple ID de desarrollador.
-2. Abre `ios/App/App.xcworkspace`.
+2. Abre `ios/App/App.xcodeproj`. **No busques un `.xcworkspace`**: Capacitor 8 resuelve los
+   plugins con Swift Package Manager (`ios/App/CapApp-SPM/Package.swift`) y ya no genera
+   `Podfile` ni workspace. Xcode descarga los paquetes solo al abrir el proyecto.
 3. Selecciona el target **App** → pestaña **Signing & Capabilities**.
 4. Marca **Automatically manage signing** y elige tu Team.
 5. Confirma que el Bundle Identifier coincide con el del paso 0.

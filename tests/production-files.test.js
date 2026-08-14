@@ -14,9 +14,22 @@ test('PWA manifest has complete install metadata and local assets', async () => 
 test('native identifiers are consistent', async () => {
   const capacitor = await readJson('../capacitor.config.json')
   const gradle = await readFile(new URL('../android/app/build.gradle', import.meta.url), 'utf8')
-  assert.equal(capacitor.appId, 'mx.canchapadel.app')
-  assert.match(gradle, /applicationId "mx\.canchapadel\.app"/)
+  assert.equal(capacitor.appId, 'mx.acancha.app')
+  assert.match(gradle, /applicationId "mx\.acancha\.app"/)
+  assert.match(gradle, /namespace = "mx\.acancha\.app"/)
   assert.match(gradle, /versionName "1\.0\.0"/)
+
+  // El identificador tiene que ser el mismo en los tres sitios, o la firma falla
+  // con un error que no menciona el bundle ID.
+  const plist = await readFile(new URL('../ios/App/App/Info.plist', import.meta.url), 'utf8')
+  assert.match(plist, /<string>mx\.acancha\.app<\/string>/)
+  const pbxproj = await readFile(new URL('../ios/App/App.xcodeproj/project.pbxproj', import.meta.url), 'utf8')
+  assert.match(pbxproj, /PRODUCT_BUNDLE_IDENTIFIER = mx\.acancha\.app;/)
+  assert.doesNotMatch(pbxproj, /mx\.canchapadel\.app/, 'quedó el bundle ID anterior en el proyecto de Xcode')
+
+  // El paquete Java tiene que coincidir con el namespace o Gradle no compila.
+  const activity = await readFile(new URL('../android/app/src/main/java/mx/acancha/app/MainActivity.java', import.meta.url), 'utf8')
+  assert.match(activity, /^package mx\.acancha\.app;/m)
 })
 
 test('production source has no known fake-success patterns', async () => {

@@ -30,7 +30,7 @@ No afirmar todavía:
 | URL de privacidad | `https://acanchaapp.site/privacidad` | Debe resolver públicamente antes de revisión. |
 | Copyright | `2026 Jesús Nazario Juárez` | Titular confirmado el 10 de agosto de 2026. |
 | SKU | `CANCHA-IOS-001` | Candidato definitivo; confirmar antes de crear el registro porque no se podrá cambiar. |
-| Bundle ID | `mx.canchapadel.app` | Candidato configurado en Xcode; el dueño debe aprobarlo antes de la primera carga, después será permanente. |
+| Bundle ID | `mx.acancha.app` | Candidato configurado en Xcode; el dueño debe aprobarlo antes de la primera carga, después será permanente. |
 | Clasificación por edad | `[POR COMPLETAR EN APP STORE CONNECT]` | Responder con el contenido real, incluido UGC. |
 
 ### Descripción larga
@@ -80,7 +80,7 @@ Especificaciones oficiales: https://developer.apple.com/help/app-store-connect/r
 | Sitio web | `https://acanchaapp.site/` | Debe resolver públicamente antes de revisión. |
 | URL de privacidad | `https://acanchaapp.site/privacidad` | Debe resolver públicamente antes de revisión. |
 | URL externa de eliminación | `https://acanchaapp.site/eliminar-cuenta` | Debe resolver públicamente antes de revisión. |
-| Package name | `mx.canchapadel.app` | Candidato configurado en Android; el dueño debe aprobarlo antes de crear la app, después será permanente. |
+| Package name | `mx.acancha.app` | Candidato configurado en Android; el dueño debe aprobarlo antes de crear la app, después será permanente. |
 | Audiencia objetivo | `Todas las edades mediante cuenta propia o administrada por tutor` | Decisión del titular. No seleccionar grupos infantiles ni enviar hasta cerrar Families, moderación y QA del consentimiento de tutor. |
 | Clasificación de contenido | `[POR COMPLETAR EN PLAY CONSOLE]` | Debe cubrir interacción/UGC real. |
 | Contiene anuncios | `No` | El código v1 auditado no integra anuncios ni tracking. Revalidar el binario final. |

@@ -25,7 +25,7 @@ subir el primer build de iOS a App Store Connect.
   Un 404 en las rutas legales es rechazo seguro en App Review.
 - El trabajo actual vive en la rama `codex/production-readiness`, sin commitear.
 - Backend: NO existe todavía un proyecto Supabase de producción.
-- Bundle ID actual: mx.canchapadel.app. Deep link: acancha://auth/…
+- Bundle ID actual: mx.acancha.app. Deep link: acancha://auth/…
 
 ## Reglas
 
@@ -98,12 +98,13 @@ VALIDACIÓN DE LA FASE 2:
 ## Fase 3 — iOS
 
 1. `npm run build && npx cap sync ios`
-2. Abre `ios/App/App.xcworkspace` y guíame por Signing & Capabilities (Automatically manage
+2. Abre `ios/App/App.xcodeproj` (Capacitor 8 usa SPM: no hay workspace) y guíame por
+   Signing & Capabilities (Automatically manage
    signing + mi Team). Dime exactamente qué debo ver en pantalla.
 3. Antes de archivar, verifica que el icono y el splash del proyecto sean los de Acancha y que
    CFBundleDisplayName diga Acancha.
 4. IMPORTANTE: antes de que yo cree el registro en App Store Connect, recuérdame que el bundle
-   ID mx.canchapadel.app queda permanente. Pregúntame si lo quiero cambiar a algo coherente
+   ID mx.acancha.app queda permanente. Pregúntame si lo quiero cambiar a algo coherente
    con la marca. Si digo que sí, cámbialo en capacitor.config.json, ambos proyectos nativos y
    las pruebas, y vuelve a correr la batería.
 5. Guíame para el archive y la subida a App Store Connect.

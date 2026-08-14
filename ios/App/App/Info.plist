@@ -29,7 +29,7 @@
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>CFBundleURLName</key>
-			<string>mx.canchapadel.app</string>
+			<string>mx.acancha.app</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>acancha</string>
