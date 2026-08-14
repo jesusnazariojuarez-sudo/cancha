@@ -11,18 +11,23 @@ que cualquier build.
 
 ---
 
-## Paso 0 — Decisión de 2 minutos que no se puede deshacer
+## Paso 0 — Decisión tomada: el bundle ID es `mx.acancha.app`
 
-El bundle ID sigue siendo `mx.acancha.app`, heredado del nombre anterior. **Una vez que
-crees el registro de la app en App Store Connect, ese identificador es permanente**: no se
-puede cambiar ni reutilizar nunca más.
+El identificador era `mx.canchapadel.app`, heredado del nombre anterior. **El 13 de agosto de
+2026 se cambió a `mx.acancha.app`**, antes de crear el registro en App Store Connect, que es el
+punto sin retorno: una vez creado, el identificador queda permanente y no se puede cambiar ni
+reutilizar nunca más.
 
-- Si te da igual (el usuario nunca lo ve): no hagas nada, continúa al paso 1.
-- Si lo quieres coherente con la marca (por ejemplo `site.acanchaapp.app`): dímelo **antes**
-  del paso 8 y lo cambio en `capacitor.config.json`, ambos proyectos nativos y las pruebas.
-  Después del paso 8 ya no hay marcha atrás.
+Se descartó `site.acanchaapp.app` por repetir "app" y sonar forzado. Los bundle ID no se validan
+contra DNS, así que no hace falta poseer `acancha.mx`.
 
-- [ ] Decisión tomada
+El cambio tocó ocho sitios: `capacitor.config.json`, las dos configuraciones del `pbxproj`, el
+`CFBundleURLName` de `Info.plist`, `namespace` y `applicationId` en `build.gradle`,
+`package_name` y `custom_url_scheme` en `strings.xml`, y el paquete Java, que se movió a
+`mx/acancha/app` porque Gradle exige que coincida con el `namespace`. La prueba `native
+identifiers are consistent` lo verifica en los tres proyectos y falla si reaparece el anterior.
+
+- [x] Decisión tomada — `mx.acancha.app`, 13 de agosto de 2026
 
 ---
 

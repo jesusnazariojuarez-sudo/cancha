@@ -1,8 +1,25 @@
 # Master prompt para Claude Code — Acancha v2
 
-Pega el bloque de abajo en Claude Code, ejecutándolo desde la raíz del repositorio en tu Mac.
-Cubre lo que necesita tu máquina (toolchain local, Xcode, firma) y lo que necesita tus
-credenciales.
+> ## ⚠️ Documento histórico — no lo pegues tal cual
+>
+> Éste es el prompt de lanzamiento **tal como se escribió el 11 de agosto de 2026**. Se conserva
+> sin retocar, porque reescribirlo borraría el registro de qué se pidió y con qué información.
+> Su contenido ya no describe el estado del proyecto.
+>
+> **Lo que cambió desde entonces:**
+>
+> | El prompt dice | Realidad desde el 13 de agosto de 2026 |
+> |---|---|
+> | Producción sirve `b592e7e` y `/privacidad` da 404 | Resuelto. Las seis rutas públicas responden 200 en directo, con `.htaccess` aplicando fallback SPA y headers |
+> | No existe proyecto Supabase de producción | Existe: `acancha-prod` (`bvawccjzqyfhuazljeva`), migración aplicada y verificada, Edge Function desplegada |
+> | Bundle ID `mx.canchapadel.app` y decidir si cambiarlo | **Decidido y ejecutado: `mx.acancha.app`** |
+> | Abre `ios/App/App.xcworkspace` | **No existe.** Capacitor 8 usa Swift Package Manager: hay que abrir `ios/App/App.xcodeproj` |
+> | ~22 funciones en `public` | Son 25 propias; contarlas con `pg_proc` da ~280 porque incluye las extensiones. Usa `scripts/verify-migration.sql` |
+> | 15 pruebas de contrato | Son 17 |
+>
+> **Fuente de verdad hoy:** [LAUNCH_WEB_IOS.md](./LAUNCH_WEB_IOS.md) para el runbook vivo y
+> [PROJECT_STATE.md](./PROJECT_STATE.md) para el estado. Las fases 1 y 2 están completas; queda
+> la 3 (iOS) desde la firma en adelante.
 
 ---
 
@@ -25,7 +42,7 @@ subir el primer build de iOS a App Store Connect.
   Un 404 en las rutas legales es rechazo seguro en App Review.
 - El trabajo actual vive en la rama `codex/production-readiness`, sin commitear.
 - Backend: NO existe todavía un proyecto Supabase de producción.
-- Bundle ID actual: mx.acancha.app. Deep link: acancha://auth/…
+- Bundle ID actual: mx.canchapadel.app. Deep link: acancha://auth/…
 
 ## Reglas
 
@@ -98,13 +115,12 @@ VALIDACIÓN DE LA FASE 2:
 ## Fase 3 — iOS
 
 1. `npm run build && npx cap sync ios`
-2. Abre `ios/App/App.xcodeproj` (Capacitor 8 usa SPM: no hay workspace) y guíame por
-   Signing & Capabilities (Automatically manage
+2. Abre `ios/App/App.xcworkspace` y guíame por Signing & Capabilities (Automatically manage
    signing + mi Team). Dime exactamente qué debo ver en pantalla.
 3. Antes de archivar, verifica que el icono y el splash del proyecto sean los de Acancha y que
    CFBundleDisplayName diga Acancha.
 4. IMPORTANTE: antes de que yo cree el registro en App Store Connect, recuérdame que el bundle
-   ID mx.acancha.app queda permanente. Pregúntame si lo quiero cambiar a algo coherente
+   ID mx.canchapadel.app queda permanente. Pregúntame si lo quiero cambiar a algo coherente
    con la marca. Si digo que sí, cámbialo en capacitor.config.json, ambos proyectos nativos y
    las pruebas, y vuelve a correr la batería.
 5. Guíame para el archive y la subida a App Store Connect.
