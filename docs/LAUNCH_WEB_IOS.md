@@ -35,8 +35,8 @@ puede cambiar ni reutilizar nunca más.
    vuelve a mostrar.
 4. Espera a que el proyecto termine de aprovisionarse (~2 minutos).
 
-- [ ] Proyecto creado
-- [ ] Contraseña de base guardada
+- [x] Proyecto creado
+- [x] Contraseña de base guardada
 
 ---
 
@@ -75,8 +75,8 @@ suyas en `public`. El script excluye los objetos que pertenecen a una extensión
 
 Si `tablas_sin_rls` no es 0, hay RLS apagado y no debes continuar.
 
-- [ ] Migración aplicada
-- [ ] `verify-migration.sql` en MIGRACION OK
+- [x] Migración aplicada
+- [x] `verify-migration.sql` en MIGRACION OK
 
 ---
 
@@ -96,7 +96,7 @@ de ~4 correos por hora y suele caer en spam. Para producción configura SMTP pro
 Postmark o SendGrid). Sin esto, el alta de usuarios reales falla de forma intermitente y es
 muy difícil de diagnosticar.
 
-- [ ] Site URL y redirects configurados
+- [x] Site URL y redirects configurados
 - [ ] SMTP propio configurado
 
 ---
@@ -114,8 +114,8 @@ Nunca las escribas en un archivo del repositorio.
 Apple exige que la eliminación de cuenta funcione desde dentro de la app. Este es el endpoint
 que la implementa: si no está desplegado, la revisión falla.
 
-- [ ] Función desplegada
-- [ ] `ALLOWED_ORIGINS` configurado
+- [x] Función desplegada
+- [x] `ALLOWED_ORIGINS` configurado
 
 ---
 
@@ -127,7 +127,7 @@ Crea `.env.production` en la raíz (está en `.gitignore`, no se sube):
 VITE_SUPABASE_URL=https://TU_PROJECT_REF.supabase.co
 VITE_SUPABASE_ANON_KEY=TU_CLAVE_ANON_PUBLICA
 VITE_APP_URL=https://acanchaapp.site
-VITE_SUPPORT_EMAIL=soporte@acanchaapp.site
+VITE_SUPPORT_EMAIL=acanchaapp@gmail.com
 VITE_LEGAL_ADDRESS=TU_DOMICILIO_COMPLETO
 ```
 
@@ -145,8 +145,8 @@ npm run release:check
 
 Debe decir `RELEASE GATE: GO técnico`. Si sigue en NO-GO, te dice exactamente qué falta.
 
-- [ ] `.env.production` creado
-- [ ] `release:check` en GO
+- [x] `.env.production` creado
+- [x] `release:check` en GO
 
 ---
 
@@ -168,9 +168,9 @@ Comprueba también los headers:
 curl -sI https://acanchaapp.site | grep -i "strict-transport\|content-security\|x-frame"
 ```
 
-- [ ] Dominio resolviendo con HTTPS
-- [ ] `/privacidad` y `/terminos` cargan directo
-- [ ] Headers de seguridad presentes
+- [x] Dominio resolviendo con HTTPS
+- [x] `/privacidad` y `/terminos` cargan directo
+- [x] Headers de seguridad presentes
 
 ---
 
@@ -189,8 +189,8 @@ correcto.
 Después, en el navegador: recarga con **Ctrl/Cmd + Shift + R** para saltarte el service worker
 viejo, y comprueba que el icono, el nombre y el color sean los de Acancha.
 
-- [ ] Web desplegada con la identidad nueva
-- [ ] Registro, login y recuperación de contraseña funcionan de punta a punta
+- [x] Web desplegada con la identidad nueva
+- [x] Registro, login y recuperación de contraseña funcionan de punta a punta
 
 ---
 
@@ -208,7 +208,7 @@ where email = 'tu-correo@ejemplo.com';
 Verifica que `/admin` cargue. A partir de aquí puedes crear clubes y aprobarlos desde la
 interfaz, sin volver a tocar SQL.
 
-- [ ] Superadmin creado y `/admin` accesible
+- [x] Superadmin creado y `/admin` accesible
 
 ---
 
@@ -339,10 +339,10 @@ invitaciones, reportes). Declara UGC con moderación; tienes reportar y bloquear
 
 Última verificación antes de pulsar el botón:
 
-- [ ] `https://acanchaapp.site/privacidad` y `/terminos` cargan directo, sin 404
-- [ ] `https://acanchaapp.site/eliminar-cuenta` funciona sin sesión iniciada
+- [x] `https://acanchaapp.site/privacidad` y `/terminos` cargan directo, sin 404
+- [x] `https://acanchaapp.site/eliminar-cuenta` funciona sin sesión iniciada
 - [ ] Las cuentas demo entran hoy (pruébalas justo antes de enviar)
-- [ ] El backend está en pie y responde
+- [x] El backend está en pie y responde
 - [ ] Los screenshots corresponden al build que estás enviando
 
 Enviar. Apple suele responder en 24–48 horas. Puede pedir aclaraciones: contesta rápido, es

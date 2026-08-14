@@ -121,7 +121,7 @@ documento. Actualizados: `README.md`, `architecture.md`, `security.md`, `release
 | `npm run test:schema` | ✅ PASS — esquema + seguridad + comportamiento contra PostgreSQL real |
 | `npm run build` | ✅ PASS — `dist/` con service worker y 29 entradas precacheadas |
 | Typecheck | 🚫 N/A — el proyecto es JavaScript, no TypeScript |
-| `npm run release:check` | ❌ NO-GO — faltan las cinco variables de producción. **Esperado**: es un bloqueo externo, no un defecto |
+| `npm run release:check` | ✅ GO técnico — las cinco variables de producción con valores reales (13 de agosto de 2026) |
 | Flujos críticos verificados | 7/7 en `behavior-smoke.sql` |
 | P0 pendientes | 0 |
 | P1 pendientes | 0 |
@@ -130,32 +130,46 @@ documento. Actualizados: `README.md`, `architecture.md`, `security.md`, `release
 
 Nada de esto se puede resolver desde el repositorio.
 
+### Resueltos el 12–13 de agosto de 2026
+
+| Bloqueo | Cómo se cerró |
+|---|---|
+| Backend de producción | Proyecto `acancha-prod` (`bvawccjzqyfhuazljeva`, us-east-1, PostgreSQL 17.6). `supabase db push` aplicó la migración inicial; `scripts/verify-migration.sql` devuelve `MIGRACION OK`: 17 tablas, 0 sin RLS, 25 funciones, 28 políticas. Edge Function `delete-account` desplegada y `ALLOWED_ORIGINS` configurado, con la allowlist rechazando orígenes ajenos (403) y admitiendo `capacitor://localhost` |
+| Variables de producción | Las cinco `VITE_*` cargadas en Hostinger, donde ocurre el build. `npm run release:check` = GO técnico |
+| Dominio | `https://acanchaapp.site` sirve el build de `main`; las seis rutas públicas responden 200 en directo y `.htaccess` aplica fallback SPA y headers de seguridad |
+| URLs de Auth | Site URL y ambas redirect URLs (web y `acancha://auth/actualizar-contrasena`) configuradas en el panel |
+| Primer superadmin | Promovido por `update public.profiles set role = 'superadmin'` ejecutado como `postgres`, el único camino que el trigger `protect_profile_fields` autoriza. `/admin` verificado |
+| Datos legales públicos | Domicilio del responsable y correo de soporte publicados; el aviso de privacidad ya no se muestra como borrador |
+
+### Pendientes
+
 | # | Bloqueo | Acción exacta |
 |---|---|---|
-| 1 | No existe backend de producción | Crear un proyecto Supabase dedicado, aplicar `supabase/migrations/202608100001_initial.sql` con la CLI, desplegar la función `delete-account` y configurar `ALLOWED_ORIGINS` |
-| 2 | Variables de producción | Crear `.env.production` con los cinco valores reales y ejecutar `npm run release:check` hasta obtener GO |
-| 3 | Dominio sin conectar | El sitio vive en `yellowgreen-horse-873325.hostingersite.com`. Apuntar `acanchaapp.site` en Hostinger, verificar HTTPS y que `public/.htaccess` (fallback SPA + headers) se sirva |
-| 4 | URLs de Auth | Agregar a la allowlist de Supabase `https://acanchaapp.site/actualizar-contrasena` y `acancha://auth/actualizar-contrasena` |
-| 5 | Primer superadmin | Crearlo por un procedimiento auditado de break-glass, nunca desde el navegador |
-| 6 | Firma Android | Generar el upload keystore, cargar las cuatro variables `CANCHA_ANDROID_*` en el entorno de release y respaldar la llave. Perderla impide actualizar la app publicada |
-| 7 | Firma iOS | Team ID, certificados y perfiles del Account Holder en la máquina de build |
-| 8 | Tipo y fecha de la cuenta de Google Play | **Dato decisivo del calendario.** Si es cuenta personal creada después del 13/11/2023, se exigen 12 testers opt-in durante 14 días continuos antes de solicitar producción |
-| 9 | Marca "Acancha" | Verificar disponibilidad en IMPI y confirmar la cesión de derechos del diseño del logotipo |
-| 10 | Datos legales públicos | Domicilio completo del responsable y correo de soporte monitoreado; sin ellos el aviso de privacidad sigue siendo borrador |
-| 11 | Autorización de clubes | Permiso escrito de cada club para usar nombre y fotografías |
-| 12 | Cuentas demo para revisión | Tres roles (jugador, club_admin, superadmin) creados en el backend real y cargados en ambas consolas |
+| 1 | Firma iOS | Team ID, certificados y perfiles del Account Holder en la máquina de build. **Es el siguiente paso**: sin esto no hay archive ni TestFlight |
+| 2 | Cuentas demo para revisión | Tres roles (jugador, club_admin, superadmin) creados en el backend real y cargados en ambas consolas |
+| 3 | Contenido mínimo para screenshots | Al menos dos clubes aprobados con canchas y precios reales. Sin datos, las capturas salen con estados vacíos y la ficha se lee como app incompleta |
+| 4 | SMTP propio | El correo sale por el compartido de Supabase (~4/hora, suele caer en spam). Configurar Resend y sus registros DNS `send` y `resend._domainkey` antes de abrir a usuarios reales |
+| 5 | Firma Android | Generar el upload keystore, cargar las cuatro variables `CANCHA_ANDROID_*` en el entorno de release y respaldar la llave. Perderla impide actualizar la app publicada |
+| 6 | Tipo y fecha de la cuenta de Google Play | **Dato decisivo del calendario.** Si es cuenta personal creada después del 13/11/2023, se exigen 12 testers opt-in durante 14 días continuos antes de solicitar producción |
+| 7 | Marca "Acancha" | Verificar disponibilidad en IMPI y confirmar la cesión de derechos del diseño del logotipo |
+| 8 | Autorización de clubes | Permiso escrito de cada club para usar nombre y fotografías |
+| 9 | Revisión legal del aviso | El aviso es publicable y ya identifica al responsable; una revisión profesional sigue siendo recomendable antes de escalar |
 
 ## Estado de producción
 
-**READY WITH EXTERNAL ACTIONS.**
+**WEB EN PRODUCCIÓN · iOS PENDIENTE DE FIRMA.**
 
-El código está listo: compila, pasa lint, pasa 15 pruebas de contrato y 7 grupos de
+El código está listo: compila, pasa lint, pasa 17 pruebas de contrato y 7 grupos de
 comportamiento contra PostgreSQL real, no tiene P0 ni P1 conocidos, no tiene secretos, no tiene
 mocks en rutas de producción y su documentación describe el sistema tal como quedó.
 
-Ninguno de los 12 bloqueos restantes es un problema de ingeniería. Todos requieren una
-credencial, un dominio, una firma o una decisión del dueño.
+La web ya no es una promesa: `https://acanchaapp.site` sirve el build de `main` contra el
+backend real, y el alta se probó de punta a punta en producción —registro, correo de
+confirmación, login y recuperación de contraseña— con el perfil y las tres aceptaciones legales
+escritos por `handle_new_user` en la misma transacción que crea el usuario.
 
-El siguiente paso concreto es el bloqueo 1: sin backend desplegado, ningún flujo autenticado
-puede probarse de punta a punta en infraestructura real, y ése es el requisito del que dependen
-casi todos los demás.
+Ninguno de los 9 bloqueos restantes es un problema de ingeniería. Todos requieren una
+credencial, una firma, contenido real o una decisión del dueño.
+
+El siguiente paso concreto es el bloqueo 1, la firma iOS: sin certificados no hay archive, y sin
+archive no hay TestFlight ni screenshots del build real.

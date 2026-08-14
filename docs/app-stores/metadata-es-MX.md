@@ -76,7 +76,7 @@ Especificaciones oficiales: https://developer.apple.com/help/app-store-connect/r
 | Nombre de la app | `Acancha` | 7/30. Disponibilidad no verificada. |
 | Descripción breve | `Encuentra jugadores, clubes, encuentros y ranking de pádel en Acapulco.` | 71/80. |
 | Categoría | `Deportes` | Confirmada para v1. |
-| Email de soporte | `[PENDIENTE CORREO OPERATIVO]` | El teléfono confirmado es +52 744 296 0920, pero Play exige además un correo operativo. |
+| Email de soporte | `acanchaapp@gmail.com` | Confirmado el 13 de agosto de 2026; es el mismo que publica la app en `VITE_SUPPORT_EMAIL`. El teléfono es +52 744 296 0920. |
 | Sitio web | `https://acanchaapp.site/` | Debe resolver públicamente antes de revisión. |
 | URL de privacidad | `https://acanchaapp.site/privacidad` | Debe resolver públicamente antes de revisión. |
 | URL externa de eliminación | `https://acanchaapp.site/eliminar-cuenta` | Debe resolver públicamente antes de revisión. |

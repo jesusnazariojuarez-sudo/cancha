@@ -69,7 +69,7 @@ MINORS
 Acancha has no minimum sporting participation age. A minor's account must be created, consented to, and supervised by their parent or legal guardian. The registration flow records this account mode and a separate guardian acceptance. [ADD THE VERIFIED CHILD-SAFETY AND MODERATION PROCESS BEFORE SUBMISSION].
 
 BACKEND AND SUPPORT
-The production review backend will remain available throughout review. Support phone: +52 744 296 0920. Support email: [OWNER-CONFIRMED OPERATIONAL EMAIL].
+The production review backend will remain available throughout review. Support phone: +52 744 296 0920. Support email: acanchaapp@gmail.com.
 
 NON-OBVIOUS NATIVE FEATURES
 [LIST ONLY FEATURES PRESENT IN THIS BUILD, OR WRITE "None"].

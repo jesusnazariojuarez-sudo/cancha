@@ -11,8 +11,23 @@ prefijo.
 | `VITE_SUPABASE_URL` | Sí | Endpoint del proyecto Supabase | URL del proyecto de desarrollo | URL del proyecto de producción. Debe empezar con `https://` |
 | `VITE_SUPABASE_ANON_KEY` | Sí | Clave pública (anon/publishable). Toda la autorización real vive en RLS | Clave del proyecto de desarrollo | Clave del proyecto de producción |
 | `VITE_APP_URL` | Sí | Origen canónico para enlaces, deep links y textos legales | `http://localhost:5173` | `https://acanchaapp.site` |
-| `VITE_SUPPORT_EMAIL` | Sí | Contacto publicado en soporte, privacidad y fichas de tienda | Buzón de pruebas | Buzón monitoreado de verdad; las tiendas escriben ahí |
+| `VITE_SUPPORT_EMAIL` | Sí | Contacto publicado en soporte, privacidad y fichas de tienda | Buzón de pruebas | `acanchaapp@gmail.com`. Buzón monitoreado de verdad; las tiendas escriben ahí |
 | `VITE_LEGAL_ADDRESS` | Sí | Domicilio del responsable en el aviso de privacidad | Puede ser un marcador | Domicilio completo real. Sin él el aviso queda como borrador |
+
+Valores vigentes en producción, cargados en **Hostinger → Variables de entorno** (el build
+ocurre allí, no en local: sin ellos la web se publica sin backend aunque el repositorio esté
+bien):
+
+```bash
+VITE_SUPABASE_URL=https://bvawccjzqyfhuazljeva.supabase.co
+VITE_SUPABASE_ANON_KEY=sb_publishable_…      # clave publishable del proyecto acancha-prod
+VITE_APP_URL=https://acanchaapp.site
+VITE_SUPPORT_EMAIL=acanchaapp@gmail.com
+VITE_LEGAL_ADDRESS=Av. Costera Miguel Alemán 3209, Costa Azul, 39860 Acapulco de Juárez, Guerrero, México
+```
+
+Cargarlas dispara un redespliegue automático de Hostinger. Si cambias una variable y además
+mergeas código, saldrán dos builds; conviene cargar primero las variables y mergear después.
 
 Sin `VITE_SUPABASE_URL`/`VITE_SUPABASE_ANON_KEY` válidos, `isSupabaseConfigured` es `false`:
 las rutas públicas y legales siguen renderizando, pero autenticación y datos quedan
