@@ -15,7 +15,7 @@ Ningún agente puede decidir o inventar estos elementos. “Cerrado” exige la 
 | H-009 | Países/regiones de distribución | Dueño / legal | Lista aprobada | Define cumplimiento y disponibilidad. |
 | H-010 | **DECIDIDO:** sin edad mínima; menores mediante cuenta administrada por tutor | Dueño / legal | Falta completar Families, moderación infantil y respuestas de tienda | Activa requisitos de menores/Families y no permite submission inmediato. |
 | H-011 | **PARCIAL:** controlador y retención definidos | Dueño / legal/privacidad | Domicilio y correo del responsable confirmados el 13 de agosto de 2026 y publicados: el aviso ya no se muestra como borrador. Falta revisión legal profesional y backup configurado | El aviso es publicable; la revisión legal sigue siendo recomendable antes de escalar. |
-| H-012 | Términos, privacidad y normas comunitarias | Dueño / asesor legal | Textos publicados y versionados | Impide UGC y revisión. |
+| H-012 | **CERRADO:** términos, privacidad y normas comunitarias | Dueño / asesor legal | Los tres textos publicados en `acanchaapp.site` y versionados en `2026-08-10`; el alta los registra en `legal_acceptances` con su versión, en la misma transacción que crea el usuario. La revisión legal profesional queda anotada en H-011 | Ninguno para revisión. |
 | H-013 | Moderación, reportes, bloqueo y SLA | Dueño / operations | Responsable, canal, horarios y procedimiento | Impide lanzar UGC/social. |
 | H-014 | Alcance público del primer release | Dueño de producto | Lista firmada de funciones incluidas/retiradas | Evita metadata engañosa y falsas confirmaciones. |
 | H-015 | Pagos: proveedor y merchant of record | Dueño / finanzas | Cuenta live, contrato, responsable y flujo aprobado | Impide activar cobros. |
