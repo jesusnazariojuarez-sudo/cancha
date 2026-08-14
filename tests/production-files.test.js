@@ -60,6 +60,32 @@ test('the canonical URL follows the route', async () => {
   assert.match(app, /useLocation/)
 })
 
+test('password recovery always returns to the web, never to the acancha:// scheme', async () => {
+  // Verificado en un iPhone real el 14 de agosto de 2026: el salto por el
+  // esquema personalizado devolvía "no se encuentra servidor" y dejaba al
+  // usuario sin salida —no puede entrar para arreglarlo desde dentro—. El
+  // enlace web completa el flujo siempre, y después inicia sesión en la app.
+  //
+  // El esquema sigue registrado en Info.plist y en la allowlist de Supabase, y
+  // el listener appUrlOpen sigue vivo, así que esta prueba mira SÓLO el
+  // redirectTo de la recuperación, no la existencia del esquema.
+  const source = await readFile(new URL('../src/pages/legal/AccountPages.jsx', import.meta.url), 'utf8')
+  const recovery = source.slice(source.indexOf('export function PasswordRecovery'), source.indexOf('export function UpdatePassword'))
+  assert.ok(recovery.length > 0, 'no se encontró el componente PasswordRecovery')
+
+  // Se quitan los comentarios antes de mirar: el propio código explica por qué
+  // se abandonó el esquema, y esa explicación no puede hacer fallar la prueba.
+  const codigo = recovery.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')
+  assert.doesNotMatch(codigo, /acancha:\/\//, 'la recuperación volvió a apuntar al esquema nativo')
+  assert.match(codigo, /resetPasswordForEmail/)
+
+  // El origen tiene que salir de VITE_APP_URL. Con sólo window.location.origin,
+  // en la app nativa sería capacitor://localhost y el correo llevaría a un
+  // enlace que ningún navegador puede abrir.
+  assert.match(codigo, /import\.meta\.env\.VITE_APP_URL/, 'el redirectTo debe derivar de VITE_APP_URL')
+  assert.match(codigo, /\/actualizar-contrasena/)
+})
+
 test('court availability is read through the RPC, never straight off the table', async () => {
   // RLS sólo deja ver las reservas propias. Si el calendario vuelve a consultar
   // `reservations` directamente, mostrará todos los horarios como libres.

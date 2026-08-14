@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../App.jsx'
 import { supabase } from '../../lib/supabase.js'
-import { Capacitor } from '@capacitor/core'
 import LegalLayout from './LegalLayout.jsx'
 import {
   SUPPORT_EMAIL,
@@ -44,11 +43,15 @@ export function PasswordRecovery() {
     }
 
     setLoading(true)
-    const redirectTo = Capacitor.isNativePlatform()
-      ? 'acancha://auth/actualizar-contrasena'
-      : `${window.location.origin}/actualizar-contrasena`
+    // La recuperación termina SIEMPRE en la web, también desde la app nativa.
+    // El salto por el esquema `acancha://` fallaba en iPhone —Safari respondía
+    // "no se encuentra servidor"— y una recuperación rota deja al usuario sin
+    // ninguna salida: no puede entrar para arreglarlo desde dentro. Por la web
+    // el flujo se completa siempre, y después inicia sesión en la app con la
+    // contraseña nueva. Un paso más, pero funciona en todos los casos.
+    const base = (import.meta.env.VITE_APP_URL?.trim() || window.location.origin).replace(/\/+$/, '')
     const { error: resetError } = await supabase.auth.resetPasswordForEmail(normalizedEmail, {
-      redirectTo,
+      redirectTo: `${base}/actualizar-contrasena`,
     })
     setLoading(false)
 
