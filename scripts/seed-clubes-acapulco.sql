@@ -22,7 +22,10 @@
 -- Sólo nombre, zona y —cuando consta— el número de canchas. Todo lo demás queda
 -- NULL o en el valor por defecto del esquema:
 --
---   · dirección, teléfono, email, whatsapp → NULL. El censo no los trae.
+--   · dirección, email, whatsapp          → NULL. El censo no los trae.
+--   · teléfono                             → NULL, pero POR FALTA DE TRASVASE,
+--                                             no porque no exista. Ver la nota
+--                                             de abajo.
 --   · precio_base, horarios                → valor por defecto del esquema, NO
 --                                             son precios ni horarios reales.
 --   · fotos, logo, cover                   → vacío. Las imágenes del paquete son
@@ -34,6 +37,25 @@
 --
 -- El número de canchas verificado va en `descripcion` como nota interna, que sólo
 -- lee el superadmin mientras el club siga oculto.
+--
+-- ────────────────────────────────────────────────────────────────────────────
+-- SOBRE LOS TELÉFONOS — dato pendiente, no inexistente
+--
+-- Los teléfonos de estos 17 clubes SÍ existen: el dueño los tiene recopilados.
+-- No están aquí porque llegaron por mensaje y nunca se trasvasaron a los
+-- `manifest.json` del paquete de assets, que es la fuente de la que se generó
+-- este archivo. Dejarlos en NULL es deliberado: transcribir de memoria un número
+-- de teléfono es la clase de error que sólo se descubre cuando alguien llama a
+-- un desconocido.
+--
+-- Para completarlos, lo correcto es un UPDATE aparte con la lista revisada:
+--
+--   update public.clubs set telefono = '+52744XXXXXXX'
+--    where nombre = 'La Curva Pádel Club Acapulco' and zona = 'Club Deportivo';
+--
+-- Este script no los pisa: el `on conflict` de abajo sólo toca `descripcion`,
+-- así que los teléfonos que cargues después sobreviven a una reejecución.
+-- ────────────────────────────────────────────────────────────────────────────
 --
 -- IDEMPOTENTE: la clave natural es (nombre, zona). Ejecutarlo dos veces no
 -- duplica y no pisa ediciones hechas a mano en el panel.

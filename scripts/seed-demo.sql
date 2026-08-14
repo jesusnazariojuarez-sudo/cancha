@@ -13,6 +13,29 @@
 -- ruidosamente si falta alguna.
 -- ────────────────────────────────────────────────────────────────────────────
 --
+-- ⚠ ORDEN DE LAS PRUEBAS — EL CUPO DE CORREO ES EL RECURSO ESCASO
+--
+-- Mientras no haya SMTP propio, Supabase envía con su servidor compartido:
+-- **~4 correos por hora**, y suelen caer en spam. Cada alta demo consume uno, y
+-- cada intento de recuperación de contraseña, otro.
+--
+-- Por eso, HAZ LA PRUEBA DEL DEEP LINK acancha://auth/actualizar-contrasena
+-- ANTES de registrar estas tres cuentas. Es la prueba que más se rompe y la que
+-- más veces hay que repetir; si primero gastas el cupo dando de alta la demo, te
+-- quedas sin correos justo cuando los necesitas, y el fallo se parece mucho a un
+-- deep link roto sin serlo.
+--
+-- Orden recomendado:
+--   1. Deep link de recuperación, con la cuenta que ya tienes confirmada.
+--   2. Esperar a que el cupo se reponga.
+--   3. Registrar las tres cuentas demo (3 correos) y confirmarlas.
+--   4. Ejecutar este archivo.
+--
+-- Si un correo no llega, mira Authentication → Logs en Supabase antes de
+-- reintentar: ahí se distingue "no se envió" de "se envió y no llegó".
+-- Configurar Resend elimina este problema por completo.
+-- ────────────────────────────────────────────────────────────────────────────
+--
 -- QUÉ CREA
 --
 --   · 2 clubes de DEMOSTRACIÓN, con nombres inequívocamente ficticios para que
@@ -48,12 +71,12 @@ declare
   v_hoy       date := public.local_today();
 begin
   -- ── 1. Localizar las cuentas demo ───────────────────────────────────────
-  select id into v_jugador from public.profiles where email = 'demo.jugador@acanchaapp.site';
-  select id into v_rival   from public.profiles where email = 'demo.rival@acanchaapp.site';
-  select id into v_admin   from public.profiles where email = 'demo.club@acanchaapp.site';
+  select id into v_jugador from public.profiles where email = 'acanchaapp+demo.jugador@gmail.com';
+  select id into v_rival   from public.profiles where email = 'acanchaapp+demo.rival@gmail.com';
+  select id into v_admin   from public.profiles where email = 'acanchaapp+demo.club@gmail.com';
 
   if v_jugador is null or v_rival is null or v_admin is null then
-    raise exception E'Faltan cuentas demo. Regístralas primero en /registro y confirma sus correos:\n  demo.jugador@acanchaapp.site  → %\n  demo.rival@acanchaapp.site    → %\n  demo.club@acanchaapp.site     → %',
+    raise exception E'Faltan cuentas demo. Regístralas primero en /registro y confirma sus correos:\n  acanchaapp+demo.jugador@gmail.com  → %\n  acanchaapp+demo.rival@gmail.com    → %\n  acanchaapp+demo.club@gmail.com     → %',
       coalesce(v_jugador::text, 'AUSENTE'),
       coalesce(v_rival::text,   'AUSENTE'),
       coalesce(v_admin::text,   'AUSENTE');
@@ -154,7 +177,7 @@ select
     where cl.zona = 'Zona Demo')                                                  as reservas,
   (select count(*) from public.matches where status = 'confirmed')                as partidos_confirmados,
   (select string_agg(email || '=' || elo, ', ' order by elo desc)
-     from public.profiles where email like 'demo.%@acanchaapp.site')              as elo_demo;
+     from public.profiles where email like 'acanchaapp+demo.%@gmail.com')              as elo_demo;
 
 -- ════════════════════════════════════════════════════════════════════════════
 -- CÓMO CREAR LAS TRES CUENTAS DEMO
@@ -166,9 +189,9 @@ select
 --
 -- 1. En https://acanchaapp.site/registro crea, una por una:
 --
---      demo.jugador@acanchaapp.site   nombre: Jugador Demo
---      demo.rival@acanchaapp.site     nombre: Rival Demo
---      demo.club@acanchaapp.site      nombre: Club Demo
+--      acanchaapp+demo.jugador@gmail.com   nombre: Jugador Demo
+--      acanchaapp+demo.rival@gmail.com     nombre: Rival Demo
+--      acanchaapp+demo.club@gmail.com      nombre: Club Demo
 --
 --    Deja marcada la opción "La persona jugadora administra su propia cuenta".
 --
@@ -178,7 +201,7 @@ select
 -- 3. Asigna el rol de administrador de club al tercero:
 --
 --      update public.profiles set role = 'club_admin'
---       where email = 'demo.club@acanchaapp.site';
+--       where email = 'acanchaapp+demo.club@gmail.com';
 --
 --    Los otros dos se quedan como 'player', que es lo correcto: el revisor debe
 --    ver la app como la ve un usuario normal.
