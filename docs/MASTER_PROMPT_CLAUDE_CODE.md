@@ -15,7 +15,8 @@
 > | Bundle ID `mx.canchapadel.app` y decidir si cambiarlo | **Decidido y ejecutado: `mx.acancha.app`** |
 > | Abre `ios/App/App.xcworkspace` | **No existe.** Capacitor 8 usa Swift Package Manager: hay que abrir `ios/App/App.xcodeproj` |
 > | ~22 funciones en `public` | Son 25 propias; contarlas con `pg_proc` da ~280 porque incluye las extensiones. Usa `scripts/verify-migration.sql` |
-> | 15 pruebas de contrato | Son 17 |
+> | 15 pruebas de contrato | Son 19 |
+> | Screenshots de iPhone 6.9" (1320×2868 o 1290×2796) | La ficha real pide la ranura **6.5"**, que acepta **1284×2778**. Es la resolución nativa del iPhone 13 Pro Max: **no hace falta simulador**. Verificado en pantalla el 14 de agosto de 2026 |
 >
 > **Fuente de verdad hoy:** [LAUNCH_WEB_IOS.md](./LAUNCH_WEB_IOS.md) para el runbook vivo y
 > [PROJECT_STATE.md](./PROJECT_STATE.md) para el estado. Las fases 1 y 2 están completas; queda

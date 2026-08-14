@@ -250,7 +250,7 @@ En tu Mac, con Xcode:
 Xcode genera y descarga certificados y perfiles solo. No necesitas crearlos a mano en el portal
 salvo que uses firma manual.
 
-- [ ] Signing configurado sin errores en Xcode
+- [x] Signing configurado sin errores en Xcode
 
 ---
 
@@ -270,7 +270,7 @@ En [appstoreconnect.apple.com](https://appstoreconnect.apple.com) → **Apps →
 > Si el nombre `Acancha` estuviera ocupado, Apple lo dirá aquí. Alternativas: `Acancha Pádel`
 > o `Acancha — Pádel Acapulco`.
 
-- [ ] App creada en App Store Connect
+- [x] App creada en App Store Connect
 
 ---
 
@@ -289,7 +289,7 @@ número repetido.
 
 Tras subir, el binario tarda 10–30 minutos en aparecer en TestFlight mientras Apple lo procesa.
 
-- [ ] Build subido y procesado
+- [x] Build subido y procesado
 
 ---
 
@@ -316,9 +316,20 @@ Si algo falla aquí, arréglalo antes de enviar a revisión. Un rechazo cuesta d
 Los textos aprobados están en `docs/app-stores/metadata-es-MX.md`. Los datos de privacidad, en
 `docs/app-stores/privacy-data-safety-matrix.md`.
 
-**Screenshots.** Obligatorios para iPhone 6.9" (1320×2868 o 1290×2796). Cápturalos desde el
-build de TestFlight con las cuentas demo, nunca desde mockups. Cinco pantallas sugeridas:
-inicio, buscar partner, reservar cancha, ranking, perfil.
+**Screenshots.** La ranura que App Store Connect muestra para esta ficha es **iPhone 6.5"**, y
+acepta `1242×2688`, `2688×1242`, `1284×2778` o `2778×1284` (verificado en pantalla el 14 de
+agosto de 2026).
+
+Eso resuelve un problema que dábamos por hecho: el iPhone 13 Pro Max captura exactamente
+**1284×2778**, que está en esa lista. **No hace falta simulador** — sirven las capturas del
+teléfono que ya tienes en la mano, que además son las del build real.
+
+Antes de capturar, abre *View All Sizes in Media Manager* y comprueba si hay alguna ranura
+adicional marcada como obligatoria; Apple ha ido moviendo qué tamaño exige y la ficha manda
+sobre cualquier documentación, incluida ésta.
+
+Cápturalas desde el build de TestFlight con las cuentas demo, nunca desde mockups. Cinco
+pantallas sugeridas: inicio, buscar partner, reservar cancha, ranking, perfil.
 
 **App Privacy.** Declara lo que realmente recolectas: correo, nombre, teléfono opcional, foto
 de perfil opcional, y datos de uso deportivo. Todo vinculado a la identidad. **No** declares
