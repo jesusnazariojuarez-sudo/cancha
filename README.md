@@ -90,6 +90,7 @@ No apuntes el dominio hasta que el entorno de staging pase [el runbook de despli
 - [Runbook de lanzamiento web + App Store](./docs/LAUNCH_WEB_IOS.md) — **empieza aquí**
 - [Estado del proyecto](./docs/PROJECT_STATE.md) — qué está listo y qué no, con evidencia
 - [Auditoría final](./docs/FINAL_AUDIT.md) — defectos corregidos y bloqueos externos restantes
+- [Deuda técnica](./docs/DEUDA_TECNICA.md) — defectos latentes reproducidos y aún sin corregir
 - [Baseline técnico](./docs/BASELINE_AUDIT.md)
 - [Configuración de entorno](./docs/ENVIRONMENT.md)
 - [Estrategia de pruebas](./docs/TESTING.md)
