@@ -68,6 +68,7 @@ declare
   v_cancha_a1 uuid;
   v_cancha_a2 uuid;
   v_cancha_b1 uuid;
+  v_open_match uuid;
   v_hoy       date := public.local_today();
 begin
   -- ── 1. Localizar las cuentas demo ───────────────────────────────────────
@@ -113,6 +114,12 @@ begin
   select id into v_club_b from public.clubs where nombre = 'Club Demo Acancha Sur'   and zona = 'Zona Demo';
 
   -- ── 3. Limpiar lo derivado, para poder reejecutar ───────────────────────
+  delete from public.open_match_players
+   where open_match_id in (select id from public.open_matches where club_id in (v_club_a, v_club_b));
+  delete from public.open_matches  where club_id in (v_club_a, v_club_b);
+  delete from public.tournament_players
+   where tournament_id in (select id from public.tournaments where club_id in (v_club_a, v_club_b));
+  delete from public.tournaments   where club_id in (v_club_a, v_club_b);
   delete from public.matches
    where cancha_id in (select id from public.canchas where club_id in (v_club_a, v_club_b));
   delete from public.reservations where club_id in (v_club_a, v_club_b);
@@ -162,7 +169,36 @@ begin
    where status = 'pending'
      and cancha_id in (select id from public.canchas where club_id in (v_club_a, v_club_b));
 
-  raise notice 'Demo lista: 2 clubes, 5 canchas, 5 reservas, 3 partidos confirmados.';
+  -- ── 7. Torneo abierto ───────────────────────────────────────────────────
+  -- La descripción de la ficha promete "explorar encuentros abiertos y torneos".
+  -- Sin estas dos filas el revisor abre dos pantallas vacías y la app se lee
+  -- como incompleta, que es motivo de rechazo bajo App Completeness.
+  --
+  -- inscripcion = 0 a propósito: la app no cobra nada. Un torneo con cuota
+  -- afirmaría un flujo de pago que no existe.
+  insert into public.tournaments (club_id, organizer_id, nombre, descripcion, formato,
+                                  fecha_inicio, fecha_fin, nivel_min, nivel_max,
+                                  max_players, inscripcion, premio, status)
+  values (v_club_a, v_admin,
+          'Torneo Demo Acancha · Americano de verano',
+          'Torneo de demostración para pruebas y revisión de tiendas. No es un evento real y no requiere pago.',
+          'Americano', v_hoy + 12, v_hoy + 13, 3.0, 6.0, 16, 0,
+          'Reconocimiento simbólico. Sin premio en efectivo.', 'open');
+
+  -- ── 8. Open match con cupo libre ────────────────────────────────────────
+  -- Organiza Mariana y ya se apuntó una persona, así que se ve con actividad y
+  -- aún deja hueco: el revisor, entrando como Diego, puede unirse y ejercitar
+  -- join_open_match de verdad. Si el organizador fuera Diego, el RPC lo
+  -- rechazaría con "Ya eres el organizador" y parecería un fallo.
+  insert into public.open_matches (organizer_id, club_id, fecha, hora, nivel_min, nivel_max,
+                                   modo, spots_total, spots_libres, costo_pp, status)
+  values (v_rival, v_club_b, v_hoy + 4, '19:00', 3.5, 5.5, 'Ambos', 3, 2, 130, 'open')
+  returning id into v_open_match;
+
+  insert into public.open_match_players (open_match_id, player_id)
+  values (v_open_match, v_admin);
+
+  raise notice 'Demo lista: 2 clubes, 5 canchas, 5 reservas, 3 partidos, 1 torneo, 1 open match.';
 end;
 $$;
 
@@ -176,6 +212,10 @@ select
   (select count(*) from public.reservations r join public.clubs cl on cl.id = r.club_id
     where cl.zona = 'Zona Demo')                                                  as reservas,
   (select count(*) from public.matches where status = 'confirmed')                as partidos_confirmados,
+  (select count(*) from public.tournaments t join public.clubs cl on cl.id = t.club_id
+    where cl.zona = 'Zona Demo' and t.status = 'open')                            as torneos_abiertos,
+  (select count(*) from public.open_matches o join public.clubs cl on cl.id = o.club_id
+    where cl.zona = 'Zona Demo' and o.status = 'open' and o.spots_libres > 0)     as open_con_cupo,
   (select string_agg(email || '=' || elo, ', ' order by elo desc)
      from public.profiles where email like 'acanchaapp+demo.%@gmail.com')              as elo_demo;
 
@@ -212,4 +252,32 @@ select
 -- superadmin a un revisor externo expondría la gestión de todos los clubes.
 -- Si App Review pide ver el panel de administración, se le da la cuenta
 -- club_admin, que es la que corresponde al rol que documenta la ficha.
+--
+-- ── CUARTA CUENTA: la que el revisor va a destruir ──────────────────────────
+--
+-- Apple exige comprobar la eliminación de cuenta desde dentro de la app, y esa
+-- prueba BORRA la cuenta. Si el revisor la hace con demo.jugador, se lleva por
+-- delante los partidos, las reservas y medio ranking, y la siguiente pantalla
+-- que abra estará vacía. Por eso va una cuenta aparte, desechable:
+--
+--   acanchaapp+demo.borrar@gmail.com
+--
+-- Créala igual que las otras: Authentication → Users → Add user → Create new
+-- user, con **Auto Confirm User** marcado. Misma contraseña que las demás para
+-- no confundirte al pegarla en App Store Connect.
+--
+-- Después, sólo el nombre:
+--
+--   update public.profiles set nombre = 'Cuenta de prueba'
+--    where email = 'acanchaapp+demo.borrar@gmail.com';
+--
+-- NO le asignes rol, ni la metas en este seed, ni le crees datos. Cuanto más
+-- vacía, mejor: su único trabajo es desaparecer.
+--
+-- Este script NO la busca ni falla si no existe, precisamente porque está
+-- pensada para dejar de existir. Si el revisor la borra y hay que repetir la
+-- prueba, se vuelve a crear en un minuto por el mismo camino.
+--
+-- En App Store Connect va en las notas del revisor, no en el campo de usuario y
+-- contraseña: ese campo es para la cuenta con la que se revisa la app.
 -- ════════════════════════════════════════════════════════════════════════════
