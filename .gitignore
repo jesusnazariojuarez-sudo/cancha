@@ -12,3 +12,6 @@ android/local.properties
 ios/App/DerivedData/
 supabase/.temp/
 build/
+# Material de marketing: cientos de MB de imágenes y modelos derivados de los
+# paquetes de assets. No pertenece al historial de git.
+marketing/

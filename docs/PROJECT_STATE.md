@@ -38,7 +38,9 @@ Leyenda: ✅ COMPLETE · 🟡 PARTIAL · 🔴 BROKEN · ⚪ UNKNOWN · 🚫 NOT 
 | Variables de producción | ✅ | Las cinco `VITE_*` cargadas en Hostinger, que es donde ocurre el build; comprobado que quedan incrustadas en el bundle publicado, acentos incluidos | Ninguna |
 | Release gate | ✅ | `npm run release:check` = `GO técnico`, exit 0, con `VITE_LEGAL_ADDRESS` real | Ninguna |
 | Alta de usuarios de punta a punta | ✅ | Registro real en producción: correo de confirmación enviado en 89 ms, confirmado, sesión iniciada; perfil creado por `handle_new_user` y las tres aceptaciones legales escritas en la misma transacción | SMTP propio pendiente antes de abrir a usuarios reales |
-| Firma de binarios | 🔴 | Keystore y certificados no están (correctamente) en el repositorio | **Bloqueo externo**: generar y custodiar |
+| Firma de binarios iOS | ✅ | Team `F858XGHBVL` (individual de pago) en `DEVELOPMENT_TEAM`, firma automática. Certificados *Apple Development* y *Apple Distribution* emitidos, App ID explícito `mx.acancha.app` y perfil de distribución sin dispositivos | Ninguna |
+| Build en TestFlight | ✅ | `App.ipa` 1.9 MB, versión 1.0.0 build 1, subido con `altool` el 14 de agosto de 2026. Delivery UUID `8ffe9479-a952-400f-9fb8-e64a27bfa7c1`; `PROCESSINGSTATE: VALID` | QA en dispositivo real pendiente |
+| Firma de binarios Android | 🔴 | El keystore de subida no está (correctamente) en el repositorio | **Bloqueo externo**: generar y custodiar. No bloquea iOS |
 | Pagos | 🚫 | v1 no cobra; `pagado` sólo lo cambia `service_role` | Fuera de alcance de v1 |
 | Push notifications | 🚫 | Excluido explícitamente de v1 (H-018) | Fuera de alcance de v1 |
 

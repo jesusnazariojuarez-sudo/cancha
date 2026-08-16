@@ -63,6 +63,9 @@ Usar este texto solo si todas las funciones enumeradas están disponibles para e
 
 - Icono nativo incluido en el asset catalog de Xcode.
 - Entre 1 y 10 screenshots reales del build. Deben mostrar uso de la app, no solo splash o login.
+- **Ranura de esta ficha: iPhone 6.5", que acepta 1284×2778** — la resolución nativa del iPhone
+  13 Pro Max. Las capturas salen del dispositivo real con TestFlight; no hace falta simulador ni
+  una pantalla de 6.9". Verificado en App Store Connect el 14 de agosto de 2026.
 - Usar datos y cuentas ficticias; no mostrar información de personas reales sin consentimiento.
 - El target v1 está limitado a iPhone; generar para el display de iPhone de mayor resolución requerido por App Store Connect. Añadir iPad sólo en un release que lo declare y haya pasado QA específico.
 - Preview de video: opcional.
